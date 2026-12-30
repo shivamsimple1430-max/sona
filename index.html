@@ -1,0 +1,3034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#080f1e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>LMT SONA Parts Tracker v1.2 — Mirror Delete &amp; Edit Sync</title>
+<style>
+/* ==================== HIGH-CONTRAST UNIFIED THEME ENGINE ==================== */
+:root {
+  --bg: #080f1e;
+  --bg-grad: radial-gradient(circle at 12% 0%, #172554 0%, #080f1e 48%, #040812 100%);
+  --surface: #0f172a;
+  --card: #131f36;
+  --card-2: #1b2a47;
+  --input-bg: #0b1325;
+  --table-bg: #0c1426;
+  --table-head: #15223d;
+  --table-hover: rgba(99, 102, 241, 0.14);
+  --border: #2a3d63;
+  --border-strong: #3d568a;
+  --text: #f8fafc;
+  --text-soft: #cbd5e1;
+  --muted: #94a3b8;
+  --accent: #4f46e5;
+  --accent-2: #0284c7;
+  --accent-active-bg: linear-gradient(135deg, #4f46e5 0%, #0284c7 100%);
+  --accent-active-text: #ffffff;
+  --accent-active-border: #7dd3fc;
+  --green: #10b981;
+  --green-bg: rgba(16, 185, 129, 0.16);
+  --green-text: #34d399;
+  --amber: #f59e0b;
+  --amber-bg: rgba(245, 158, 11, 0.16);
+  --amber-text: #fbbf24;
+  --red: #ef4444;
+  --red-bg: rgba(239, 68, 68, 0.16);
+  --red-text: #f87171;
+  --cyan: #06b6d4;
+  --cyan-bg: rgba(6, 182, 212, 0.16);
+  --cyan-text: #22d3ee;
+  --purple: #a855f7;
+  --purple-bg: rgba(168, 85, 247, 0.18);
+  --purple-text: #d8b4fe;
+  --pill-bg: rgba(99, 102, 241, 0.18);
+  --pill-text: #e0e7ff;
+  --pill-qty: #38bdf8;
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  --radius: 14px;
+  --dept-color: #4f46e5;
+}
+
+body.theme-light {
+  --bg: #eef2f7;
+  --bg-grad: linear-gradient(160deg, #f8fafc 0%, #e9eff7 100%);
+  --surface: #ffffff;
+  --card: #ffffff;
+  --card-2: #f1f5f9;
+  --input-bg: #ffffff;
+  --table-bg: #ffffff;
+  --table-head: #e2e8f0;
+  --table-hover: rgba(37, 99, 235, 0.08);
+  --border: #cbd5e1;
+  --border-strong: #94a3b8;
+  --text: #0f172a;
+  --text-soft: #1e293b;
+  --muted: #475569;
+  --accent: #2563eb;
+  --accent-2: #1d4ed8;
+  --accent-active-bg: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  --accent-active-text: #ffffff;
+  --accent-active-border: #1e40af;
+  --green: #059669;
+  --green-bg: #dcfce7;
+  --green-text: #047857;
+  --amber: #d97706;
+  --amber-bg: #fef3c7;
+  --amber-text: #b45309;
+  --red: #dc2626;
+  --red-bg: #fee2e2;
+  --red-text: #b91c1c;
+  --cyan: #0891b2;
+  --cyan-bg: #cffafe;
+  --cyan-text: #0e7490;
+  --purple: #7c3aed;
+  --purple-bg: #f3e8ff;
+  --purple-text: #6d28d9;
+  --pill-bg: #e0e7ff;
+  --pill-text: #1e3a8a;
+  --pill-qty: #0369a1;
+  --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+}
+
+body.theme-emerald {
+  --bg: #07110d;
+  --bg-grad: radial-gradient(circle at 12% 0%, #064e3b 0%, #07110d 46%, #030806 100%);
+  --surface: #0c1a14;
+  --card: #10241c;
+  --card-2: #173327;
+  --input-bg: #091711;
+  --table-bg: #0a1913;
+  --table-head: #132c22;
+  --table-hover: rgba(16, 185, 129, 0.14);
+  --border: #234d3b;
+  --border-strong: #2f6b52;
+  --text: #f0fdf4;
+  --text-soft: #d1fae5;
+  --muted: #86efac;
+  --accent: #059669;
+  --accent-2: #0d9488;
+  --accent-active-bg: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+  --accent-active-text: #ffffff;
+  --accent-active-border: #6ee7b7;
+  --green: #10b981;
+  --green-bg: rgba(16, 185, 129, 0.18);
+  --green-text: #34d399;
+  --pill-bg: rgba(16, 185, 129, 0.2);
+  --pill-text: #d1fae5;
+  --pill-qty: #34d399;
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body {
+  width: 100%; max-width: 100%; overflow-x: hidden;
+  background: var(--bg);
+  background-image: var(--bg-grad);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px; line-height: 1.45; min-height: 100vh;
+}
+button, input, select, textarea { font-family: inherit; font-size: 13.5px; color: var(--text); }
+button { cursor: pointer; border: none; outline: none; transition: transform .14s ease, filter .14s ease, background .16s ease; touch-action: manipulation; }
+button:active { transform: scale(0.97); }
+input, select, textarea {
+  background: var(--input-bg); color: var(--text);
+  border: 1.5px solid var(--border); border-radius: 10px;
+  padding: 8px 10px; outline: none; width: 100%; min-width: 0;
+}
+input::placeholder { color: var(--muted); opacity: 0.85; }
+input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.22); }
+select option { background: var(--surface); color: var(--text); }
+code {
+  background: var(--input-bg); border: 1px solid var(--border);
+  padding: 1px 5px; border-radius: 5px; font-size: 11.5px; color: var(--cyan-text);
+}
+
+/* ==================== BUTTONS & CHIPS ==================== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 8px 13px; border-radius: 10px; font-weight: 700; font-size: 12.5px;
+  background: var(--card-2); border: 1.5px solid var(--border); color: var(--text);
+  white-space: nowrap;
+}
+.btn:hover { border-color: var(--border-strong); filter: brightness(1.06); }
+.btn-primary { background: var(--accent-active-bg); border-color: var(--accent-active-border); color: #ffffff; }
+.btn-green { background: #059669; border-color: #10b981; color: #ffffff; }
+.btn-amber { background: #d97706; border-color: #f59e0b; color: #ffffff; }
+.btn-red { background: #dc2626; border-color: #ef4444; color: #ffffff; }
+.btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+.btn-xs { padding: 4px 8px; font-size: 11px; border-radius: 7px; }
+
+.toggle-chip {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  padding: 7px 11px; border-radius: 10px; font-size: 11.5px; font-weight: 800;
+  background: var(--card-2); border: 1.5px solid var(--border); color: var(--text-soft);
+  white-space: nowrap;
+}
+.toggle-chip.on { background: var(--accent-active-bg); border-color: var(--accent-active-border); color: #ffffff; }
+
+.sync-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+  background: var(--green-bg); color: var(--green-text); border: 1px solid var(--green);
+  cursor: pointer; white-space: nowrap;
+}
+.sync-pill.warn { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber); }
+.sync-pill.err { background: var(--red-bg); color: var(--red-text); border-color: var(--red); }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; display: inline-block; }
+.dot.pulse { animation: pulseDot .9s infinite alternate; }
+@keyframes pulseDot { from { opacity: 0.3; } to { opacity: 1; } }
+
+/* ==================== TOPBAR & GLOBAL PERIOD BAR ==================== */
+.topbar {
+  position: sticky; top: 0; z-index: 60;
+  background: var(--surface);
+  border-bottom: 1.5px solid var(--border);
+  padding: calc(10px + env(safe-area-inset-top)) 14px 10px 58px;
+  box-shadow: var(--shadow);
+}
+.topbar-inner {
+  max-width: 1460px; margin: 0 auto;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+}
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-logo {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: linear-gradient(135deg, #ea580c, #f97316);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 14px; color: #fff; flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35);
+}
+.brand h1, .lmt-orange { color: #f97316 !important; font-size: 15.5px; font-weight: 900; letter-spacing: .2px; }
+.brand small { display: block; font-size: 11px; color: var(--muted); }
+.top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+
+.period-bar {
+  background: var(--card); border-bottom: 1.5px solid var(--border); padding: 8px 14px;
+}
+.period-bar-inner {
+  max-width: 1460px; margin: 0 auto;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 9px;
+}
+.period-selectors { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.period-selectors label { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; }
+.period-selectors select { width: auto; min-width: 108px; padding: 6px 9px; font-weight: 700; font-size: 12.5px; border-color: var(--accent); }
+.mode-switch {
+  display: inline-flex; padding: 3px; border-radius: 10px;
+  background: var(--input-bg); border: 1.5px solid var(--border); gap: 3px;
+}
+.mode-btn {
+  padding: 5px 10px; border-radius: 7px; font-size: 11.5px; font-weight: 800;
+  background: transparent; color: var(--muted); white-space: nowrap;
+}
+.mode-btn.active { background: var(--accent-active-bg); color: #ffffff; }
+.range-controls { display: none; flex-wrap: wrap; align-items: center; gap: 7px; }
+.range-controls.open { display: flex; }
+.range-controls input[type="date"] {
+  width: auto; min-width: 136px; padding: 5px 8px; font-size: 12.5px; font-weight: 700; border-color: var(--accent);
+}
+.preset-row { display: inline-flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.preset-chip {
+  padding: 4px 8px; border-radius: 7px; font-size: 11px; font-weight: 800;
+  background: var(--card-2); border: 1px solid var(--border-strong); color: var(--text-soft);
+}
+.preset-chip:hover { border-color: var(--accent); color: var(--text); }
+.period-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+  background: var(--pill-bg); color: var(--pill-text); border: 1px solid var(--border-strong);
+}
+
+/* ==================== DEPARTMENT STRIP (QUICK SWITCH — NEVER MIXED!) ==================== */
+.dept-strip {
+  background: var(--surface); border-bottom: 1.5px solid var(--border); padding: 7px 14px;
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+}
+.dept-strip-inner {
+  max-width: 1460px; margin: 0 auto; display: flex; align-items: center; gap: 7px; flex-wrap: nowrap;
+}
+.dept-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 10px;
+  background: var(--card-2); color: var(--text); border: 1.5px solid var(--border);
+  font-size: 12px; font-weight: 800; white-space: nowrap; flex-shrink: 0;
+}
+.dept-pill .d-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dc, #4f46e5); }
+.dept-pill .d-cnt {
+  font-size: 10.5px; padding: 1px 6px; border-radius: 99px;
+  background: var(--input-bg); color: var(--text-soft); border: 1px solid var(--border);
+}
+.dept-pill.active {
+  background: var(--dc, var(--accent)); border-color: rgba(255,255,255,0.55); color: #ffffff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+}
+.dept-pill.active .d-dot { background: #ffffff; }
+.dept-pill.active .d-cnt { background: rgba(255,255,255,0.22); color: #ffffff; border-color: rgba(255,255,255,0.45); }
+
+/* ==================== SLIDE-OUT DRAWER ==================== */
+#navToggleBtn {
+  position: fixed; top: calc(12px + env(safe-area-inset-top)); left: 12px; z-index: 9600;
+  width: 38px; height: 38px; border-radius: 11px;
+  background: var(--accent-active-bg); color: #ffffff; border: 1.5px solid var(--accent-active-border);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 900; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+#navOverlay {
+  position: fixed; inset: 0; z-index: 9400;
+  background: rgba(2, 6, 23, 0.55); backdrop-filter: blur(3px); display: none;
+}
+body.nav-open #navOverlay { display: block; }
+.navbar {
+  position: fixed; left: 0; top: 0; bottom: 0; z-index: 9500;
+  width: min(280px, 84vw); height: 100dvh;
+  background: var(--surface); border-right: 1.5px solid var(--border-strong);
+  box-shadow: 16px 0 44px rgba(0, 0, 0, 0.45);
+  padding: calc(64px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));
+  overflow-y: auto; display: flex; flex-direction: column; gap: 6px;
+  transform: translateX(-108%); transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body.nav-open .navbar { transform: translateX(0); }
+.nav-section-title {
+  font-size: 10.5px; font-weight: 800; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 1px; padding: 8px 8px 2px;
+}
+.nav-tab {
+  width: 100%; min-height: 42px; padding: 8px 12px; border-radius: 11px;
+  background: var(--card-2); color: var(--text); border: 1.5px solid var(--border);
+  display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; text-align: left;
+  position: relative;
+}
+.nav-tab:hover { border-color: var(--accent); }
+.nav-tab.active {
+  background: var(--dc, var(--accent)); color: #ffffff; border-color: rgba(255,255,255,0.6);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+.nav-tab.active::before {
+  content: ""; position: absolute; left: 4px; top: 8px; bottom: 8px; width: 4px;
+  border-radius: 4px; background: #ffffff;
+}
+.nav-badge {
+  margin-left: auto; font-size: 10.5px; padding: 2px 7px; border-radius: 99px; font-weight: 800;
+  background: var(--green-bg); color: var(--green-text); border: 1px solid var(--green);
+}
+.nav-tab.active .nav-badge { background: rgba(255,255,255,0.22); color: #fff; border-color: rgba(255,255,255,0.45); }
+.nav-footer { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 7px; }
+
+/* Mobile Bottom Quick Bar */
+.mobile-bottom-bar {
+  display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 55;
+  background: var(--surface); border-top: 1.5px solid var(--border-strong);
+  padding: 6px 5px calc(6px + env(safe-area-inset-bottom));
+  box-shadow: 0 -8px 24px rgba(0,0,0,0.35);
+  grid-template-columns: repeat(5, 1fr); gap: 4px;
+}
+.mb-btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  padding: 6px 2px; border-radius: 10px; background: transparent; color: var(--muted);
+  font-size: 10px; font-weight: 800; border: 1px solid transparent;
+}
+.mb-btn span.ico { font-size: 15px; line-height: 1.1; }
+.mb-btn.active { background: var(--dc, var(--accent)); color: #fff; border-color: rgba(255,255,255,0.45); }
+
+/* ==================== MAIN CONTAINER, BANNERS & CARDS ==================== */
+.container { max-width: 1460px; margin: 0 auto; padding: 14px 14px 28px; }
+.page { display: none; animation: fadeIn .18s ease; }
+.page.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+.dept-banner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 15px 17px; border-radius: var(--radius); margin-bottom: 14px;
+  background: var(--card); border: 1.5px solid var(--border-strong);
+  border-left: 6px solid var(--dept-color); box-shadow: var(--shadow);
+}
+.dept-banner h2 { font-size: 18px; font-weight: 900; color: var(--text); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.dept-banner p { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.iso-chip {
+  font-size: 10.5px; font-weight: 900; padding: 3px 9px; border-radius: 999px;
+  background: var(--dept-color); color: #ffffff; letter-spacing: .3px; text-transform: uppercase;
+}
+
+.card {
+  background: var(--card); border: 1.5px solid var(--border); border-radius: var(--radius);
+  padding: 14px; margin-bottom: 14px; box-shadow: var(--shadow);
+}
+.card-header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px; margin-bottom: 11px;
+}
+.card-title { font-size: 14.5px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 7px; }
+.card-sub { font-size: 12px; color: var(--muted); }
+
+.kpi-grid {
+  display: grid; gap: 10px; margin-bottom: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+.kpi-card {
+  background: var(--card); border: 1.5px solid var(--border); border-radius: var(--radius);
+  padding: 12px 14px; position: relative; overflow: hidden; box-shadow: var(--shadow);
+}
+.kpi-card::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3.5px;
+  background: var(--kpi-color, var(--dept-color));
+}
+.kpi-label { font-size: 11px; color: var(--muted); font-weight: 800; text-transform: uppercase; letter-spacing: .4px; }
+.kpi-val { font-size: 22px; font-weight: 900; color: var(--text); margin: 4px 0 2px; }
+.kpi-sub { font-size: 11.5px; color: var(--muted); }
+
+.grid-2 { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-dept { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin-bottom: 14px; }
+@media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+
+/* Dept Compare Card */
+.dc-card {
+  background: var(--card); border: 1.5px solid var(--border-strong); border-top: 5px solid var(--dc);
+  border-radius: var(--radius); padding: 14px; cursor: pointer; transition: transform .13s;
+  box-shadow: var(--shadow);
+}
+.dc-card:hover { transform: translateY(-2px); }
+.dc-card h3 { font-size: 14.5px; font-weight: 900; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+.dc-big { font-size: 24px; font-weight: 900; color: var(--pill-qty); margin: 2px 0 6px; }
+.dc-meta { font-size: 11.5px; color: var(--muted); line-height: 1.55; }
+
+/* Subtabs */
+.sona-subtabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+.sona-subtab {
+  padding: 8px 13px; border-radius: 10px; font-size: 12px; font-weight: 800;
+  background: var(--card-2); color: var(--text); border: 1.5px solid var(--border);
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+}
+.sona-subtab:hover { border-color: var(--dept-color); }
+.sona-subtab.active {
+  background: var(--dept-color); color: #ffffff; border-color: rgba(255,255,255,0.55);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+}
+
+/* Badges, Pills, Filters & Tables */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; white-space: nowrap;
+}
+.b-green { background: var(--green-bg); color: var(--green-text); border: 1px solid var(--green); }
+.b-amber { background: var(--amber-bg); color: var(--amber-text); border: 1px solid var(--amber); }
+.b-red { background: var(--red-bg); color: var(--red-text); border: 1px solid var(--red); }
+.b-cyan { background: var(--cyan-bg); color: var(--cyan-text); border: 1px solid var(--cyan); }
+.b-purple { background: var(--purple-bg); color: var(--purple-text); border: 1px solid var(--purple); }
+.b-slate { background: var(--card-2); color: var(--text-soft); border: 1px solid var(--border); }
+
+.part-pill {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; margin: 1px 2px 1px 0;
+  border-radius: 6px; font-size: 11px; font-weight: 700;
+  background: var(--pill-bg); color: var(--pill-text); border: 1px solid var(--border);
+}
+.sona-fam-tag {
+  font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 5px;
+  background: var(--pill-bg); color: var(--pill-text); border: 1px solid var(--border);
+}
+.sona-fam-grid {
+  display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+}
+.sona-fam-tile {
+  padding: 8px 9px; border-radius: 10px; background: var(--card-2);
+  border: 1.5px solid var(--border); cursor: pointer; text-align: center;
+}
+.sona-fam-tile:hover, .sona-fam-tile.active { border-color: var(--dept-color); background: var(--pill-bg); }
+.sona-fam-tile .ft-code { font-weight: 900; font-size: 12.5px; color: var(--text); }
+.sona-fam-tile .ft-qty { font-size: 14.5px; font-weight: 900; color: var(--pill-qty); margin: 2px 0; }
+.sona-fam-tile .ft-sub { font-size: 10px; color: var(--muted); }
+
+/* Cell 1-21 Tiles */
+.cell-matrix { display: grid; gap: 9px; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); }
+.cell-tile {
+  background: var(--card-2); border: 1.5px solid var(--border); border-radius: 11px;
+  padding: 10px; cursor: pointer; transition: transform .12s, border-color .12s;
+}
+.cell-tile:hover { transform: translateY(-2px); border-color: var(--dept-color); }
+.cell-tile.idle { opacity: 0.62; }
+.cell-tile .ct-head { display: flex; justify-content: space-between; align-items: center; font-weight: 900; font-size: 12.5px; color: var(--text); }
+.cell-tile .ct-qty { font-size: 19px; font-weight: 900; color: var(--pill-qty); margin: 4px 0 2px; }
+.cell-tile.idle .ct-qty { color: var(--muted); }
+.cell-tile .ct-meta { font-size: 10.5px; color: var(--muted); }
+
+.filters-bar {
+  display: grid; gap: 8px; margin-bottom: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+.field label { display: block; font-size: 11px; color: var(--muted); font-weight: 800; margin-bottom: 4px; text-transform: uppercase; }
+
+.table-wrap {
+  width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  border-radius: 11px; border: 1.5px solid var(--border); background: var(--table-bg);
+}
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; color: var(--text); }
+th, td { padding: 8px 9px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }
+th {
+  background: var(--table-head); color: var(--text); font-weight: 800; font-size: 11px;
+  text-transform: uppercase; letter-spacing: .3px; position: sticky; top: 0; z-index: 2; white-space: nowrap;
+}
+tr:hover td { background: var(--table-hover); }
+tfoot td { background: var(--table-head); font-weight: 800; color: var(--text); border-top: 2px solid var(--border-strong); }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.center { text-align: center; }
+
+.sona-matrix th.sticky-col-1, .sona-matrix td.sticky-col-1 {
+  position: sticky; left: 0; z-index: 3; min-width: 44px; max-width: 48px;
+  background: var(--table-head); border-right: 1px solid var(--border);
+}
+.sona-matrix th.sticky-col-2, .sona-matrix td.sticky-col-2 {
+  position: sticky; left: 44px; z-index: 3; min-width: 130px;
+  background: var(--table-head); border-right: 1.5px solid var(--border-strong);
+}
+.sona-matrix td.sticky-col-1, .sona-matrix td.sticky-col-2 { background: var(--card); }
+.sona-matrix tr:hover td.sticky-col-1, .sona-matrix tr:hover td.sticky-col-2 { background: var(--card-2); }
+.sona-matrix th.sticky-col-1, .sona-matrix th.sticky-col-2 { z-index: 5; }
+.sona-zero { color: var(--muted); opacity: 0.45; }
+.sona-nonzero { color: var(--pill-qty); font-weight: 800; }
+.sona-part-link { font-weight: 800; color: var(--text); cursor: pointer; }
+.sona-part-link:hover { color: var(--cyan-text); text-decoration: underline; }
+.stock-inline-inp { width: 76px !important; padding: 4px 6px !important; font-size: 12px !important; text-align: right; font-weight: 700; }
+
+.chart-box { width: 100%; overflow-x: auto; }
+.chart-box svg { display: block; width: 100%; height: auto; }
+
+.empty-box {
+  text-align: center; padding: 28px 16px; color: var(--muted);
+  border: 1.5px dashed var(--border-strong); border-radius: 12px; background: var(--card-2);
+}
+.empty-box .ico { font-size: 28px; margin-bottom: 6px; }
+.empty-box strong { display: block; color: var(--text); font-size: 14px; margin-bottom: 4px; }
+
+/* Alert Box */
+.warn-box {
+  background: var(--amber-bg); border: 1.5px solid var(--amber); border-radius: 12px;
+  padding: 11px 14px; margin-bottom: 14px; font-size: 12.5px; color: var(--text);
+}
+
+/* Modals & Drawers */
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(2, 6, 23, 0.72); backdrop-filter: blur(4px);
+  z-index: 9800; display: none; align-items: center; justify-content: center; padding: 14px;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  background: var(--surface); border: 1.5px solid var(--border-strong); border-radius: 16px;
+  width: 100%; max-width: 860px; max-height: 90dvh; display: flex; flex-direction: column;
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65); color: var(--text);
+}
+.modal-head {
+  padding: 13px 16px; border-bottom: 1.5px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.modal-body { padding: 16px; overflow-y: auto; }
+.log-box {
+  background: #060a14; color: #e2e8f0; border: 1.5px solid var(--border); border-radius: 10px;
+  padding: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px; max-height: 185px; overflow-y: auto; white-space: pre-wrap;
+}
+.settings-drawer {
+  position: fixed; right: 0; top: 0; bottom: 0; width: min(370px, 92vw);
+  background: var(--surface); border-left: 1.5px solid var(--border-strong);
+  padding: 20px; overflow-y: auto; box-shadow: -16px 0 44px rgba(0, 0, 0, 0.45);
+}
+.setting-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 13px 0; border-bottom: 1px solid var(--border);
+}
+.setting-row label { font-weight: 700; color: var(--text); }
+.setting-row small { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+.file-status-card {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 12px; border-radius: 10px; background: var(--card-2); border: 1.5px solid var(--border);
+  margin-bottom: 8px;
+}
+.file-status-card .f-meta { font-size: 11.5px; color: var(--muted); }
+
+/* Login Gate */
+#loginGate {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  padding: calc(18px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));
+}
+.login-box {
+  width: 100%; max-width: 420px;
+  background: var(--card); border: 1.5px solid var(--border-strong);
+  border-radius: 18px; padding: 26px 22px; box-shadow: var(--shadow);
+}
+.login-err {
+  background: var(--red-bg); color: var(--red-text); border: 1px solid var(--red);
+  padding: 9px 11px; border-radius: 9px; font-size: 12.5px; font-weight: 600;
+  margin-bottom: 12px; display: none;
+}
+.pw-wrap { position: relative; }
+.pw-wrap input { padding-right: 42px; }
+.pw-eye {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  background: transparent; color: var(--muted); font-size: 16px; padding: 4px 6px;
+}
+.super-admin-profile {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+  background: rgba(249, 115, 22, 0.16); border: 1.5px solid #f97316; color: #f97316;
+}
+.admin-name-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+  background: var(--pill-bg); color: var(--pill-text); border: 1px solid var(--border-strong);
+}
+
+#appRoot { display: none; }
+.super-only { display: none; }
+body.is-super .super-only { display: flex; }
+body.is-super section.super-only { display: none; }
+body.is-super section.super-only.active { display: block; }
+
+.wa-preview {
+  background: var(--input-bg); border: 1.5px solid var(--border-strong); border-radius: 12px;
+  padding: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px; white-space: pre-wrap; color: var(--text); line-height: 1.55;
+}
+
+.toast {
+  position: fixed; bottom: 20px; right: 16px; max-width: calc(100vw - 32px); z-index: 9999;
+  background: var(--surface); border: 2px solid var(--accent); color: var(--text);
+  padding: 11px 16px; border-radius: 12px; font-weight: 700; font-size: 13px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.5); display: none;
+}
+.toast.show { display: block; animation: fadeIn .15s ease; }
+
+@media (max-width: 720px) {
+  .topbar { padding: calc(10px + env(safe-area-inset-top)) 10px 10px 56px; }
+  .brand h1 { font-size: 14px; }
+  .container { padding: 10px 10px calc(76px + env(safe-area-inset-bottom)); }
+  .card { padding: 12px; }
+  input, select { font-size: 15px; }
+  .mobile-bottom-bar { display: grid; }
+  .toast { bottom: calc(74px + env(safe-area-inset-bottom)); right: 12px; }
+}
+@media print {
+  .topbar, .period-bar, .dept-strip, .navbar, #navToggleBtn, #navOverlay, .mobile-bottom-bar, .no-print, .btn, .sona-subtabs { display: none !important; }
+  body, .card, .table-wrap, .dept-banner { background: #fff !important; color: #000 !important; border-color: #ccc !important; box-shadow: none !important; }
+  th, td { color: #000 !important; border-color: #ccc !important; background: #fff !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== LOGIN GATE ==================== -->
+<div id="loginGate">
+  <div class="login-box">
+    <div class="brand" style="margin-bottom:18px;">
+      <div class="brand-logo">SONA</div>
+      <div>
+        <h1><span class="lmt-orange">LMT</span> SONA Parts Tracker</h1>
+        <small>Cells 1–21 • Broach • Drill • Hobbing • VMC (Separate Data)</small>
+      </div>
+    </div>
+    <div id="loginErr" class="login-err"></div>
+    <form onsubmit="handlePortalLogin(event)">
+      <div class="field" style="margin-bottom:12px;">
+        <label>Admin ID</label>
+        <input type="text" id="loginIdInput" placeholder="Enter Admin ID" required autocomplete="username">
+      </div>
+      <div class="field" style="margin-bottom:14px;">
+        <label>Password</label>
+        <div class="pw-wrap">
+          <input type="password" id="loginPassInput" placeholder="Enter Password" required autocomplete="current-password">
+          <button type="button" class="pw-eye" id="btnToggleLoginPw" onclick="toggleLoginPw()" title="Show / Hide Password">👁️</button>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;padding:11px;font-size:14px;">🔐 Open SONA Tracker</button>
+    </form>
+    <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+      <span id="loginSyncPill" class="sync-pill warn" onclick="openSyncModal()" title="Tap to view error log"><span class="dot pulse"></span> <span id="loginSyncHint">Syncing Drive API...</span></span>
+      <div style="display:flex;gap:5px;">
+        <button type="button" class="btn btn-xs" onclick="openSyncModal()">🩺 Log</button>
+        <button type="button" class="btn btn-xs" id="btnLoginRefresh" onclick="syncAllDriveFiles(true)">↻ Refresh</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== APP ROOT ==================== -->
+<div id="appRoot">
+  <button type="button" id="navToggleBtn" onclick="toggleNavDrawer()" title="Open Menu" aria-label="Menu">☰</button>
+  <div id="navOverlay" onclick="closeNavDrawer()"></div>
+
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">SONA</div>
+        <div>
+          <h1><span class="lmt-orange">LMT</span> SONA Parts Inventory Tracker</h1>
+          <small>v1.2 Standalone APK • Exact Mirror Delete &amp; Edit Sync • Zero Dept Mixing</small>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span id="headerRoleChip" class="admin-name-chip" style="display:none;"></span>
+        <span id="syncPill" class="sync-pill" onclick="openSyncModal()"><span class="dot"></span> <span id="syncPillText">Ready</span></span>
+        <button type="button" class="btn btn-primary btn-sm" onclick="syncAllDriveFiles(true)">↻ Sync</button>
+        <button type="button" class="btn btn-green btn-sm" onclick="exportActiveDeptExcel()">📊 Excel</button>
+        <button type="button" class="btn btn-sm" onclick="openSettingsDrawer()">🎨 Theme</button>
+        <button type="button" class="btn btn-red btn-sm" onclick="handlePortalLogout()">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- GLOBAL PERIOD BAR: STRICT MONTH OR CUSTOM DATE RANGE -->
+  <div class="period-bar">
+    <div class="period-bar-inner">
+      <div class="period-selectors">
+        <div class="mode-switch">
+          <button type="button" class="mode-btn active" id="modeMonthBtn" onclick="setPeriodMode('month')">📆 Month</button>
+          <button type="button" class="mode-btn" id="modeRangeBtn" onclick="setPeriodMode('range')">📅 Date Range</button>
+        </div>
+        <div id="monthModeWrap" style="display:flex;flex-wrap:wrap;align-items:center;gap:7px;">
+          <label for="globalYear">Year:</label>
+          <select id="globalYear" onchange="onYearChange()"></select>
+          <label for="globalMonth">Month:</label>
+          <select id="globalMonth" onchange="onMonthChange()"></select>
+        </div>
+        <div id="rangeModeWrap" class="range-controls">
+          <label for="globalFromDate">From:</label>
+          <input type="date" id="globalFromDate" onchange="onRangeDateChange()">
+          <label for="globalToDate">To:</label>
+          <input type="date" id="globalToDate" onchange="onRangeDateChange()">
+          <div class="preset-row">
+            <button type="button" class="preset-chip" onclick="applyDatePreset('7d')">7d</button>
+            <button type="button" class="preset-chip" onclick="applyDatePreset('14d')">14d</button>
+            <button type="button" class="preset-chip" onclick="applyDatePreset('30d')">30d</button>
+            <button type="button" class="preset-chip" onclick="applyDatePreset('curr')">Curr Mo</button>
+            <button type="button" class="preset-chip" onclick="applyDatePreset('all')">All</button>
+          </div>
+        </div>
+        <span id="activePeriodBadge" class="period-badge">No Data</span>
+      </div>
+      <div style="font-size:11.5px;color:var(--muted);font-weight:700;">Rule: Each machine department stays 100% separate</div>
+    </div>
+  </div>
+
+  <!-- QUICK DEPARTMENT SWITCHER STRIP -->
+  <div class="dept-strip">
+    <div class="dept-strip-inner" id="deptStripBar">
+      <button type="button" class="dept-pill active" style="--dc:#4f46e5;" data-view="dept:CNC" onclick="switchView('dept:CNC')"><span class="d-dot"></span>CNC (Cells 1–21) <span class="d-cnt" id="stripCntCNC">0</span></button>
+      <button type="button" class="dept-pill" style="--dc:#ea580c;" data-view="dept:BROACH" onclick="switchView('dept:BROACH')"><span class="d-dot"></span>Broach <span class="d-cnt" id="stripCntBROACH">0</span></button>
+      <button type="button" class="dept-pill" style="--dc:#0891b2;" data-view="dept:DRILL" onclick="switchView('dept:DRILL')"><span class="d-dot"></span>Drill <span class="d-cnt" id="stripCntDRILL">0</span></button>
+      <button type="button" class="dept-pill" style="--dc:#9333ea;" data-view="dept:HOBBING" onclick="switchView('dept:HOBBING')"><span class="d-dot"></span>Hobbing <span class="d-cnt" id="stripCntHOBBING">0</span></button>
+      <button type="button" class="dept-pill" style="--dc:#059669;" data-view="dept:VMC" onclick="switchView('dept:VMC')"><span class="d-dot"></span>VMC <span class="d-cnt" id="stripCntVMC">0</span></button>
+      <button type="button" class="dept-pill" style="--dc:#475569;" data-view="compare" onclick="switchView('compare')"><span class="d-dot"></span>Compare (No Mix)</button>
+      <button type="button" class="dept-pill" style="--dc:#0284c7;" data-view="search" onclick="switchView('search')"><span class="d-dot"></span>Part Search</button>
+    </div>
+  </div>
+
+  <!-- SLIDE-OUT NAVIGATION DRAWER -->
+  <nav class="navbar">
+    <div class="nav-section-title">Separate SONA Departments</div>
+    <button type="button" class="nav-tab active" style="--dc:#4f46e5;" data-view="dept:CNC" onclick="switchView('dept:CNC')">🏭 <span>CNC (Cells 1–21 ONLY)</span> <span class="nav-badge" id="navCntCNC">0</span></button>
+    <button type="button" class="nav-tab" style="--dc:#ea580c;" data-view="dept:BROACH" onclick="switchView('dept:BROACH')">🗡️ <span>Broach SONA</span> <span class="nav-badge" id="navCntBROACH">0</span></button>
+    <button type="button" class="nav-tab" style="--dc:#0891b2;" data-view="dept:DRILL" onclick="switchView('dept:DRILL')">🔩 <span>Drill SONA</span> <span class="nav-badge" id="navCntDRILL">0</span></button>
+    <button type="button" class="nav-tab" style="--dc:#9333ea;" data-view="dept:HOBBING" onclick="switchView('dept:HOBBING')">⚙️ <span>Hobbing SONA</span> <span class="nav-badge" id="navCntHOBBING">0</span></button>
+    <button type="button" class="nav-tab" style="--dc:#059669;" data-view="dept:VMC" onclick="switchView('dept:VMC')">🎛️ <span>VMC SONA</span> <span class="nav-badge" id="navCntVMC">0</span></button>
+
+    <div class="nav-section-title">Analysis &amp; Lookup</div>
+    <button type="button" class="nav-tab" style="--dc:#475569;" data-view="compare" onclick="switchView('compare')">📊 <span>Side-by-Side Compare</span></button>
+    <button type="button" class="nav-tab" style="--dc:#0284c7;" data-view="search" onclick="switchView('search')">🔎 <span>Single Part Search</span></button>
+    <button type="button" class="nav-tab super-only" style="--dc:#b45309;" data-view="admin" onclick="switchView('admin')">🔐 <span>Drive API &amp; Files</span></button>
+
+    <div class="nav-footer">
+      <button type="button" class="btn btn-primary" style="width:100%;" onclick="closeNavDrawer();syncAllDriveFiles(true);">🔄 Sync All 4 Drive Files</button>
+      <button type="button" class="btn" style="width:100%;" onclick="closeNavDrawer();openSettingsDrawer();">🎨 Theme &amp; Settings</button>
+    </div>
+  </nav>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="container">
+
+    <!-- REUSABLE ISOLATED DEPARTMENT VIEW (RENDERED STRICTLY FOR ONE DEPT AT A TIME) -->
+    <section id="view-dept" class="page active">
+      <div class="dept-banner" id="deptBanner"></div>
+
+      <div class="kpi-grid" id="deptKpis"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">📈 Daily Trend — <span id="deptChartTitle">CNC (Cells 1–21)</span></div>
+              <div class="card-sub" id="deptChartSub">Only this department's rows counted</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-xs" onclick="openAddPartModal()">➕ Add Part</button>
+              <label class="btn btn-xs btn-primary" style="cursor:pointer;" title="Upload Excel/CSV SONA master list only for this department">
+                📤 Upload List
+                <input type="file" accept=".xlsx,.xls,.csv" style="display:none;" onchange="handleDeptMasterImport(event)">
+              </label>
+              <button type="button" class="btn btn-xs btn-amber" onclick="resetDeptMaster()">↺ Reset 48</button>
+            </div>
+          </div>
+          <div class="chart-box" id="chartDeptDaily"></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🏷️ Part Families (<span id="deptFamTitle">CNC</span>)</div>
+              <div class="card-sub">Tap any family tile to filter inventory table</div>
+            </div>
+            <button type="button" class="btn btn-xs" onclick="setDeptFamily('')">Show All</button>
+          </div>
+          <div class="sona-fam-grid" id="deptFamGrid"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sona-subtabs" id="deptSubtabs">
+          <button type="button" class="sona-subtab active" data-sub="daily" onclick="setSubView('daily')">📅 Per-Day Matrix</button>
+          <button type="button" class="sona-subtab" data-sub="weekly" onclick="setSubView('weekly')">📆 Weekly Matrix</button>
+          <button type="button" class="sona-subtab" data-sub="monthly" onclick="setSubView('monthly')">🗓️ Monthly Matrix</button>
+          <button type="button" class="sona-subtab" data-sub="machines" onclick="setSubView('machines')">🟩 <span id="subMachinesLbl">Cells 1–21</span></button>
+          <button type="button" class="sona-subtab" data-sub="logs" onclick="setSubView('logs')">📋 Shift Logs</button>
+          <button type="button" class="sona-subtab" data-sub="unmatched" onclick="setSubView('unmatched')">⚠️ Non-SONA / Other <span class="badge b-amber" id="subUnmatchedBadge">0</span></button>
+        </div>
+
+        <div class="filters-bar" id="deptFiltersBar">
+          <div class="field"><label>Search Part / SN</label><input type="text" id="deptSearch" placeholder="e.g. TM01A1, DI09, 17..." oninput="renderDeptView()"></div>
+          <div class="field"><label>Family</label><select id="deptFamily" onchange="renderDeptView()"></select></div>
+          <div class="field"><label>Status</label>
+            <select id="deptStatus" onchange="renderDeptView()">
+              <option value="ALL">All Master Parts</option>
+              <option value="ACTIVE">Produced Only (&gt;0)</option>
+              <option value="ZERO">Zero Production</option>
+            </select>
+          </div>
+          <div class="field"><label>Sort By</label>
+            <select id="deptSort" onchange="renderDeptView()">
+              <option value="sn">SN Order (1–48)</option>
+              <option value="qty">Total Qty ↓</option>
+              <option value="days">Active Days ↓</option>
+              <option value="code">Part Code A–Z</option>
+            </select>
+          </div>
+          <div class="field" style="display:flex;align-items:flex-end;">
+            <button type="button" class="toggle-chip" id="btnDeptStock" style="width:100%;" onclick="toggleStockCols()">📦 Stock Bal</button>
+          </div>
+          <div class="field" style="display:flex;align-items:flex-end;">
+            <button type="button" class="toggle-chip" id="btnDeptIncludeNonSona" style="width:100%;" onclick="toggleIncludeNonSona()" title="Show unmatched parts of this department too">➕ Incl Non-SONA</button>
+          </div>
+          <div class="field" style="display:flex;align-items:flex-end;">
+            <button type="button" class="btn" style="width:100%;" onclick="resetDeptFilters()">↺ Clear</button>
+          </div>
+        </div>
+
+        <div id="deptViewMeta" style="font-size:12px;color:var(--muted);margin-bottom:9px;"></div>
+        <div id="deptMachineCardsWrap" style="display:none;margin-bottom:14px;"></div>
+        <div class="table-wrap" style="max-height:66vh;"><table id="deptMainTable" class="sona-matrix"></table></div>
+      </div>
+    </section>
+
+    <!-- SIDE-BY-SIDE COMPARE (ZERO MIXING — 5 SEPARATE COLUMNS) -->
+    <section id="view-compare" class="page">
+      <div class="dept-banner" style="--dept-color:#475569;">
+        <div>
+          <h2>📊 Department-Wise Separate Comparison <span class="iso-chip">NO MIXING</span></h2>
+          <p>Har department (CNC 1–21, Broach, Drill, Hobbing, VMC) ka SONA data alag column me — koi combine nahi kiya gaya hai</p>
+        </div>
+        <button type="button" class="btn btn-green btn-sm" onclick="exportCompareExcel()">📊 Export 5-Dept Workbook</button>
+      </div>
+
+      <div id="otherQuarantineWarn" class="warn-box" style="display:none;"></div>
+
+      <div class="grid-dept" id="compareDeptCards"></div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">📋 Part-Wise Side-by-Side (SONA Master Parts)</div>
+            <div class="card-sub">Har cell apna alag column dikhata hai — CNC (1–21) strict, baaki sab alag!</div>
+          </div>
+          <input type="text" id="compareSearch" placeholder="Search part code..." style="width:210px;" oninput="renderCompareView()">
+        </div>
+        <div class="table-wrap" style="max-height:66vh;"><table id="compareTable" class="sona-matrix"></table></div>
+      </div>
+    </section>
+
+    <!-- SINGLE PART SEARCH (DEPARTMENT + PART) -->
+    <section id="view-search" class="page">
+      <div class="dept-banner" style="--dept-color:#0284c7;">
+        <div>
+          <h2>🔎 Single SONA Part Search <span class="iso-chip">EXACT LOOKUP</span></h2>
+          <p>Ek time par ek Department aur ek Part select karke uski poori daily, weekly, monthly, machine &amp; operator history dekhein</p>
+        </div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-green btn-sm" onclick="copyPartSearchWhatsApp()">💬 WhatsApp</button>
+          <button type="button" class="btn btn-sm" onclick="exportPartSearchCsv()">⬇️ Export CSV</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="filters-bar" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">
+          <div class="field">
+            <label>1. Select Department *</label>
+            <select id="psDept" onchange="onPartSearchDeptChange()">
+              <option value="CNC">CNC (Cells 1–21 ONLY)</option>
+              <option value="BROACH">Broach</option>
+              <option value="DRILL">Drill</option>
+              <option value="HOBBING">Hobbing</option>
+              <option value="VMC">VMC</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>2. Search / Filter Part Code</label>
+            <input type="text" id="psQuery" placeholder="Type code (e.g. TM01A1, DI09)..." oninput="populatePartSearchOptions()">
+          </div>
+          <div class="field">
+            <label>3. Select Part *</label>
+            <select id="psPart" onchange="renderPartSearchView()"></select>
+          </div>
+        </div>
+      </div>
+
+      <div id="partSearchResult"></div>
+    </section>
+
+    <!-- SUPER ADMIN: DRIVE API & FILES -->
+    <section id="view-admin" class="page super-only">
+      <div class="dept-banner" style="--dept-color:#b45309;">
+        <div>
+          <h2>🔐 Google Drive API v3 &amp; Source Files Manager</h2>
+          <p>Sirf Super Admin (9335778716) ke liye • API Key aur connected monthly spreadsheets manage karein</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><div class="card-title">🔑 Drive API v3 Key</div></div>
+          <div class="field" style="margin-bottom:10px;">
+            <label>API Key</label>
+            <input type="text" id="admApiKeyInput" placeholder="AIzaSy...">
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="admSaveApiKey()">💾 Save Key &amp; Sync All</button>
+            <button type="button" class="btn btn-amber btn-sm" onclick="clearCachedRecords()">🧹 Clear Cache</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">➕ Add Monthly Drive Spreadsheet</div></div>
+          <div class="filters-bar" style="grid-template-columns:1fr 2fr;margin-bottom:8px;">
+            <div class="field"><label>Label</label><input type="text" id="admNewFileLabel" placeholder="e.g. Jan 2027"></div>
+            <div class="field"><label>Drive URL or File ID</label><input type="text" id="admNewFileUrl" placeholder="https://docs.google.com/spreadsheets/d/..."></div>
+          </div>
+          <button type="button" class="btn btn-green btn-sm" onclick="admAddDriveFile()">➕ Add &amp; Sync</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">☁️ Connected Files</div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="syncAllDriveFiles(true)">🔄 Sync All</button>
+        </div>
+        <div class="table-wrap"><table id="admDriveFilesTable"></table></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MOBILE BOTTOM BAR -->
+  <div class="mobile-bottom-bar">
+    <button type="button" class="mb-btn active" style="--dc:#4f46e5;" data-view="dept:CNC" onclick="switchView('dept:CNC')"><span class="ico">🏭</span>1–21</button>
+    <button type="button" class="mb-btn" style="--dc:#ea580c;" data-view="dept:BROACH" onclick="switchView('dept:BROACH')"><span class="ico">🗡️</span>Broach</button>
+    <button type="button" class="mb-btn" style="--dc:#0891b2;" data-view="dept:DRILL" onclick="switchView('dept:DRILL')"><span class="ico">🔩</span>Drill</button>
+    <button type="button" class="mb-btn" style="--dc:#9333ea;" data-view="dept:HOBBING" onclick="switchView('dept:HOBBING')"><span class="ico">⚙️</span>Hobbing</button>
+    <button type="button" class="mb-btn" style="--dc:#475569;" data-view="compare" onclick="switchView('compare')"><span class="ico">📊</span>Compare</button>
+  </div>
+</div>
+
+<!-- ==================== SYNC STATUS MODAL ==================== -->
+<div id="syncModal" class="modal-backdrop" onclick="if(event.target===this)closeSyncModal()">
+  <div class="modal" style="max-width:740px;">
+    <div class="modal-head">
+      <strong>☁️ Google Drive API v3 — Sync Status</strong>
+      <button type="button" class="btn btn-sm" onclick="closeSyncModal()">✕ Close</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span style="font-size:12px;color:var(--muted);">Files sync independently; deleted Excel rows auto-remove on refresh.</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="syncAllDriveFiles(true)">🔄 Sync All</button>
+          <button type="button" class="btn btn-green btn-sm" onclick="runSyncDiagnosticTest()">🩺 Test API</button>
+          <button type="button" class="btn btn-sm" onclick="copySyncLog()">📋 Copy Log</button>
+          <button type="button" class="btn btn-sm" onclick="restoreDefaultDriveFiles()">↺ 4 Files</button>
+          <button type="button" class="btn btn-sm" onclick="resetApiKeyToDefault()">↺ Key</button>
+          <button type="button" class="btn btn-amber btn-sm" onclick="clearCachedRecords()">🧹 Cache</button>
+        </div>
+      </div>
+      <div id="syncFilesList"></div>
+      <div style="margin-top:10px;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><strong style="font-size:12px;">Diagnostic Log</strong><button type="button" class="btn btn-xs" onclick="document.getElementById('syncLog').textContent='Ready.'">Clear</button></div>
+        <div id="syncLog" class="log-box">Ready. Google Drive API v3 Engine initialized.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== DETAIL MODAL ==================== -->
+<div id="detailModal" class="modal-backdrop" onclick="if(event.target===this)closeDetailModal()">
+  <div class="modal">
+    <div class="modal-head">
+      <strong id="detailModalTitle">Details</strong>
+      <button type="button" class="btn btn-sm" onclick="closeDetailModal()">✕ Close</button>
+    </div>
+    <div class="modal-body" id="detailModalBody"></div>
+  </div>
+</div>
+
+<!-- ==================== ADD PART MODAL (CURRENT DEPT ONLY) ==================== -->
+<div id="addPartModal" class="modal-backdrop" onclick="if(event.target===this)closeAddPartModal()">
+  <div class="modal" style="max-width:460px;">
+    <div class="modal-head">
+      <strong id="addPartModalTitle">➕ Add Part Code</strong>
+      <button type="button" class="btn btn-sm" onclick="closeAddPartModal()">✕ Close</button>
+    </div>
+    <div class="modal-body">
+      <form onsubmit="saveCustomDeptPart(event)">
+        <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">Ye code sirf <strong id="addPartDeptName">CNC (Cells 1–21)</strong> department ki SONA list me add hoga — dusre departments untouched rahenge.</p>
+        <div class="field" style="margin-bottom:10px;">
+          <label>SONA Part Code *</label>
+          <input type="text" id="newPartCode" placeholder="e.g. TM99A1 or DI09D3/A6" required>
+        </div>
+        <div class="field" style="margin-bottom:12px;">
+          <label>Aliases (Optional, comma-separated)</label>
+          <input type="text" id="newPartAliases" placeholder="e.g. TM99A1, TM99B1">
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" class="btn btn-sm" onclick="closeAddPartModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">💾 Add Code</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SETTINGS / THEME DRAWER ==================== -->
+<div id="settingsModal" class="modal-backdrop" style="justify-content:flex-end;padding:0;" onclick="if(event.target===this)closeSettingsDrawer()">
+  <div class="settings-drawer">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+      <div>
+        <div style="font-size:11px;color:var(--muted);letter-spacing:1.3px;font-weight:800;">LMT SONA • SETTINGS</div>
+        <h2 style="font-size:20px;font-weight:900;">Theme &amp; Options</h2>
+      </div>
+      <button type="button" class="btn btn-sm" onclick="closeSettingsDrawer()">✕ Close</button>
+    </div>
+    <div class="setting-row">
+      <div><label>Color Theme</label><small>100% high-contrast, zero blended tabs</small></div>
+      <select id="themeSelect" style="width:165px;" onchange="applyTheme(this.value)">
+        <option value="midnight">🌙 Midnight Executive</option>
+        <option value="light">☀️ Daylight Pro (Light)</option>
+        <option value="emerald">🌲 Emerald Industrial</option>
+      </select>
+    </div>
+    <div class="setting-row">
+      <div><label>Typo Merge (Operators)</label><small>Merge UMASANAKR, LAKHMI, RAMAN</small></div>
+      <input type="checkbox" id="settingsAliasToggle" style="width:20px;height:20px;accent-color:var(--accent);" checked onchange="STATE.mergeAliases=this.checked;saveState();renderAll();">
+    </div>
+    <div class="setting-row">
+      <div><label>Export Active Dept</label><small>Download Excel workbook</small></div>
+      <button type="button" class="btn btn-green btn-sm" onclick="closeSettingsDrawer();exportActiveDeptExcel();">📊 Excel</button>
+    </div>
+    <p style="font-size:11.5px;color:var(--muted);margin-top:16px;line-height:1.55;">
+      <strong>Isolation Guarantee:</strong><br>
+      • <strong>CNC (Cells 1–21)</strong> sirf numeric Cell 1 se Cell 21 tak ke SONA parts count karta hai.<br>
+      • <strong>Broach</strong>, <strong>Drill</strong>, <strong>Hobbing</strong> aur <strong>VMC</strong> sabka inventory, stock balance, custom list aur Excel export poori tarah alag-alag rehta hai.
+    </p>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script>
+/* ==================== CONFIG & MASTER DATA ==================== */
+const STORAGE_KEY = "lopan_sona_tracker_v1_api_state";
+const DEFAULT_DRIVE_API_KEY = "AIzaSyCqfQiqGDKwKH47zjIqAYzmPwC4INtc1y0";
+const DEFAULT_DRIVE_FILES = [
+  { id: "1CFN44vUN-Oj9iO2Da0tcxEHaX_tUBss7", label: "Drive File 1", url: "https://docs.google.com/spreadsheets/d/1CFN44vUN-Oj9iO2Da0tcxEHaX_tUBss7/edit?usp=sharing" },
+  { id: "19cLGMVTkcvx8Viu_6X8gPBG34GSaQ5tH", label: "Drive File 2", url: "https://docs.google.com/spreadsheets/d/19cLGMVTkcvx8Viu_6X8gPBG34GSaQ5tH/edit?usp=sharing" },
+  { id: "1zpQRawVkfkJcMUJUwkI5WeRwPXtmctn7", label: "Drive File 3", url: "https://docs.google.com/spreadsheets/d/1zpQRawVkfkJcMUJUwkI5WeRwPXtmctn7/edit?usp=sharing" },
+  { id: "1iiNqQ7RbviduM22j1i-6aqBc4SCkwuTP", label: "Drive File 4", url: "https://docs.google.com/spreadsheets/d/1iiNqQ7RbviduM22j1i-6aqBc4SCkwuTP/edit?usp=sharing" }
+];
+const PORTAL_ADMINS = [
+  { id: "9335778716", pass: null, name: "SHIVAM VERMA", timeBased: true },
+  { id: "9887880067", pass: "9887880067", name: "RAHUL KUMAR" },
+  { id: "8875034468", pass: "8875034468", name: "DINESH RAJPUT" }
+];
+const SUPER_ADMIN_ID = "9335778716";
+const OP_ALIASES = { "UMASANAKR": "UMASANKAR", "VIMLESH- 3 (CNC)": "VIMLESH -3 (CNC)", "LAKHMI": "LAKHNI", "RAMAN": "RAMANI" };
+const MONTH_NAMES = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const SONA_DEFAULT_MASTER = [{"sn": 1, "code": "TM01A1", "raw": "TM01A1", "family": "TM", "aliases": ["TM01A1"]}, {"sn": 2, "code": "TM01A2", "raw": "TM01A2", "family": "TM", "aliases": ["TM01A2"]}, {"sn": 3, "code": "TM01B1", "raw": "TM01B1", "family": "TM", "aliases": ["TM01B1"]}, {"sn": 4, "code": "TM01B2", "raw": "TM01B2", "family": "TM", "aliases": ["TM01B2"]}, {"sn": 5, "code": "TM10A1", "raw": "TM10A1", "family": "TM", "aliases": ["TM10A1"]}, {"sn": 6, "code": "TM10B1", "raw": "TM10B1", "family": "TM", "aliases": ["TM10B1"]}, {"sn": 7, "code": "TM13A1", "raw": "TM13A1", "family": "TM", "aliases": ["TM13A1"]}, {"sn": 8, "code": "TM01A4", "raw": "TM01A4", "family": "TM", "aliases": ["TM01A4"]}, {"sn": 9, "code": "AA06A1", "raw": "AA06A1", "family": "AA", "aliases": ["AA06A1"]}, {"sn": 10, "code": "AA06A2", "raw": "AA06A2", "family": "AA", "aliases": ["AA06A2"]}, {"sn": 11, "code": "AA06B2", "raw": "AA06B2", "family": "AA", "aliases": ["AA06B2"]}, {"sn": 12, "code": "AA06B1", "raw": "AA06B1", "family": "AA", "aliases": ["AA06B1"]}, {"sn": 13, "code": "AA01A2", "raw": "AA01A2", "family": "AA", "aliases": ["AA01A2"]}, {"sn": 14, "code": "AA01A1", "raw": "AA01A1", "family": "AA", "aliases": ["AA01A1"]}, {"sn": 15, "code": "DI10D2", "raw": "DI10D2", "family": "DI", "aliases": ["DI10D2"]}, {"sn": 16, "code": "DI20B1", "raw": "DI20B1", "family": "DI", "aliases": ["DI20B1"]}, {"sn": 17, "code": "DI09D3/A6", "raw": "DI09D3/A6", "family": "DI", "aliases": ["DI09D3/A6", "DI09D3", "DI09A6"]}, {"sn": 18, "code": "DI09D2/A4", "raw": "DI09D2/A4", "family": "DI", "aliases": ["DI09D2/A4", "DI09D2", "DI09A4"]}, {"sn": 19, "code": "DI22A1", "raw": "DI22A1", "family": "DI", "aliases": ["DI22A1"]}, {"sn": 20, "code": "TF12D2", "raw": "TF12D2", "family": "TF", "aliases": ["TF12D2"]}, {"sn": 21, "code": "DA02A1", "raw": "DA02A1", "family": "DA", "aliases": ["DA02A1"]}, {"sn": 22, "code": "DA01A1", "raw": "DA01A1", "family": "DA", "aliases": ["DA01A1"]}, {"sn": 23, "code": "DA01B1", "raw": "DA01B1", "family": "DA", "aliases": ["DA01B1"]}, {"sn": 24, "code": "DA02B1", "raw": "DA02B1", "family": "DA", "aliases": ["DA02B1"]}, {"sn": 25, "code": "EM05B2", "raw": "EM05B2", "family": "EM", "aliases": ["EM05B2"]}, {"sn": 26, "code": "EM06B1", "raw": "EM06B1", "family": "EM", "aliases": ["EM06B1"]}, {"sn": 27, "code": "EM06B2", "raw": "EM06B2", "family": "EM", "aliases": ["EM06B2"]}, {"sn": 28, "code": "EM03A1", "raw": "EM03A1", "family": "EM", "aliases": ["EM03A1"]}, {"sn": 29, "code": "BR01A2", "raw": "BR01A2", "family": "BR", "aliases": ["BR01A2"]}, {"sn": 30, "code": "MM01A3", "raw": "MM01A3", "family": "MM", "aliases": ["MM01A3"]}, {"sn": 31, "code": "MM01B2", "raw": "MM01B2", "family": "MM", "aliases": ["MM01B2"]}, {"sn": 32, "code": "MM16A2", "raw": "MM16A2", "family": "MM", "aliases": ["MM16A2"]}, {"sn": 33, "code": "MM16A3", "raw": "MM16A3", "family": "MM", "aliases": ["MM16A3"]}, {"sn": 34, "code": "DA04B1", "raw": "DA04B1", "family": "DA", "aliases": ["DA04B1"]}, {"sn": 35, "code": "MM32D2", "raw": "MM32D2", "family": "MM", "aliases": ["MM32D2"]}, {"sn": 36, "code": "MM25D1", "raw": "MM25D1", "family": "MM", "aliases": ["MM25D1"]}, {"sn": 37, "code": "MM25C1", "raw": "MM25C1", "family": "MM", "aliases": ["MM25C1"]}, {"sn": 38, "code": "TM02L4", "raw": "TM02L4", "family": "TM", "aliases": ["TM02L4"]}, {"sn": 39, "code": "TM25A1", "raw": "TM25A1", "family": "TM", "aliases": ["TM25A1"]}, {"sn": 40, "code": "TM16B3/LI05B2", "raw": "TM16B3 /LI05B2", "family": "TM", "aliases": ["TM16B3/LI05B2", "TM16B3", "LI05B2"]}, {"sn": 41, "code": "MM16A1", "raw": "MM16A1", "family": "MM", "aliases": ["MM16A1"]}, {"sn": 42, "code": "CN09C2", "raw": "CN09C2", "family": "CN", "aliases": ["CN09C2"]}, {"sn": 43, "code": "CN09D1", "raw": "CN09D1", "family": "CN", "aliases": ["CN09D1"]}, {"sn": 44, "code": "CI13D2", "raw": "CI13D2", "family": "CI", "aliases": ["CI13D2"]}, {"sn": 45, "code": "CI13C2", "raw": "CI13C2", "family": "CI", "aliases": ["CI13C2"]}, {"sn": 46, "code": "EM25A1", "raw": "EM25A1", "family": "EM", "aliases": ["EM25A1"]}, {"sn": 47, "code": "TF01B2", "raw": "TF01B2", "family": "TF", "aliases": ["TF01B2"]}, {"sn": 48, "code": "IT10D2", "raw": "IT10D2", "family": "IT", "aliases": ["IT10D2"]}];
+
+const DEPARTMENTS = {
+  CNC:     { key: "CNC",     icon: "🏭", name: "CNC (Cells 1–21)", shortName: "CNC 1–21", color: "#4f46e5", rule: "STRICTLY numeric Cells 1 to 21 ONLY • Broach, Drill, Hobbing & VMC excluded", machLbl: "Cells 1–21 Grid" },
+  BROACH:  { key: "BROACH",  icon: "🗡️", name: "Broach",           shortName: "Broach",   color: "#ea580c", rule: "STRICTLY Broach machines ONLY • Separate from CNC 1–21, Drill, Hobbing & VMC", machLbl: "Broach Machines" },
+  DRILL:   { key: "DRILL",   icon: "🔩", name: "Drill",            shortName: "Drill",    color: "#0891b2", rule: "STRICTLY Drill machines ONLY • Separate from CNC 1–21, Broach, Hobbing & VMC", machLbl: "Drill Machines" },
+  HOBBING: { key: "HOBBING", icon: "⚙️", name: "Hobbing",          shortName: "Hobbing",  color: "#9333ea", rule: "STRICTLY Hobbing machines ONLY • Separate from CNC 1–21, Broach, Drill & VMC", machLbl: "Hobbing Machines" },
+  VMC:     { key: "VMC",     icon: "🎛️", name: "VMC",              shortName: "VMC",      color: "#059669", rule: "STRICTLY VMC machines ONLY • Separate from CNC 1–21, Broach, Drill & Hobbing", machLbl: "VMC Machines" }
+};
+const DEPT_ORDER = ["CNC", "BROACH", "DRILL", "HOBBING", "VMC"];
+
+function emptyDeptMap(valFn) {
+  const o = {};
+  for (const k of DEPT_ORDER) o[k] = valFn();
+  return o;
+}
+
+let STATE = {
+  records: [],
+  apiKey: DEFAULT_DRIVE_API_KEY,
+  driveFiles: JSON.parse(JSON.stringify(DEFAULT_DRIVE_FILES)),
+  fileStatus: {},
+  theme: "midnight",
+  mergeAliases: true,
+  periodMode: "month", // "month" | "range"
+  year: "",
+  month: "",
+  fromDate: "",
+  toDate: "",
+  activeView: "dept:CNC", // "dept:CNC" | "dept:BROACH" | ... | "compare" | "search" | "admin"
+  activeDept: "CNC",
+  subView: "daily", // "daily" | "weekly" | "monthly" | "machines" | "logs" | "unmatched"
+  showStock: false,
+  includeNonSona: emptyDeptMap(() => false),
+  stock: emptyDeptMap(() => ({})),         // Strictly separate Opening/Dispatch per department!
+  customParts: emptyDeptMap(() => []),     // Strictly separate extra SONA codes per department!
+  masterOverride: emptyDeptMap(() => null),// Optional full replacement master list per department!
+  session: null
+};
+
+let SYNC_BUSY = false;
+let LAST_SYNC_TS = 0;
+
+/* ==================== HELPERS ==================== */
+function cleanStr(v) { return String(v == null ? "" : v).replace(/\s+/g, " ").trim(); }
+function escHtml(s) {
+  return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function fmtNum(n, dec = 0) {
+  if (!Number.isFinite(n)) return "0";
+  return n.toLocaleString("en-IN", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+}
+function fmtDateIN(iso) {
+  if (!iso || iso.length < 10) return iso || "";
+  const [y, m, d] = iso.split("-");
+  return `${d}-${m}-${y}`;
+}
+function fmtMonthLabel(ym) {
+  if (!ym || ym.length < 7) return ym || "None";
+  const [y, m] = ym.split("-");
+  return `${MONTH_NAMES[parseInt(m, 10) - 1] || m} ${y}`;
+}
+function addDaysIso(iso, delta) {
+  const [y, m, d] = iso.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d + delta));
+  return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, "0")}-${String(dt.getUTCDate()).padStart(2, "0")}`;
+}
+function extractDriveFileId(input) {
+  const s = cleanStr(input);
+  const m = s.match(/\/d\/([a-zA-Z0-9_-]{15,})/) || s.match(/[?&]id=([a-zA-Z0-9_-]{15,})/);
+  if (m) return m[1];
+  if (/^[a-zA-Z0-9_-]{15,}$/.test(s)) return s;
+  return "";
+}
+function normalizeSonaToken(s) { return cleanStr(s).toUpperCase().replace(/\s*\/\s*/g, "/").replace(/\s+/g, " "); }
+function alphaKeySona(s) { return String(s || "").toUpperCase().replace(/[^A-Z0-9\/]/g, ""); }
+function buildSonaAliases(rawCode) {
+  const norm = normalizeSonaToken(rawCode);
+  const out = [norm];
+  if (norm.includes("/")) {
+    const parts = norm.split("/").map(p => p.trim()).filter(Boolean);
+    if (parts.length >= 2) {
+      const first = parts[0];
+      out.push(first);
+      const mPref = first.match(/^([A-Z]+\d{2})/);
+      for (let i = 1; i < parts.length; i++) {
+        const p = parts[i];
+        out.push((p.length <= 3 && mPref) ? mPref[1] + p : p);
+      }
+    }
+  }
+  return Array.from(new Set(out));
+}
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  if (!el) return;
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.remove("show"), 3100);
+}
+function logSync(msg) {
+  const box = document.getElementById("syncLog");
+  if (!box) return;
+  box.textContent += `\n[${new Date().toLocaleTimeString()}] ${msg}`;
+  box.scrollTop = box.scrollHeight;
+}
+function isSuperAdmin() { return STATE.session && cleanStr(STATE.session.idNum) === SUPER_ADMIN_ID; }
+
+/* ==================== STRICT DEPARTMENT CLASSIFIER ==================== */
+function classifyCellStrict(rawCell) {
+  const u = cleanStr(rawCell).toUpperCase();
+  if (!u) return { dept: "OTHER", cellNum: null, normCell: "UNKNOWN", label: "UNKNOWN" };
+
+  // Order check for named departments first
+  if (u.includes("BROACH")) return { dept: "BROACH", cellNum: null, normCell: u, label: u };
+  if (u.includes("HOBBING") || /\bHOB\b/.test(u)) return { dept: "HOBBING", cellNum: null, normCell: u, label: u };
+  if (u.includes("DRILL")) return { dept: "DRILL", cellNum: null, normCell: u, label: u };
+  if (u.includes("VMC")) return { dept: "VMC", cellNum: null, normCell: u, label: u };
+
+  // STRICT CNC Cells 1–21 check (accepts "1", "01", "CELL 1", "CELL-1", "C-1", "1.0")
+  let stripped = u.replace(/^CELL[\s\-_]*/i, "").replace(/^C[\-_]/i, "").replace(/\.0+$/, "").trim();
+  if (/^\d+$/.test(stripped)) {
+    const n = parseInt(stripped, 10);
+    if (n >= 1 && n <= 21) {
+      return { dept: "CNC", cellNum: n, normCell: String(n), label: `Cell ${n}` };
+    }
+    return { dept: "OTHER", cellNum: n, normCell: `Cell ${n}`, label: `Cell ${n} (>21)` };
+  }
+  return { dept: "OTHER", cellNum: null, normCell: u, label: u };
+}
+
+/* ==================== PERSISTENCE ==================== */
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      records: STATE.records,
+      apiKey: STATE.apiKey,
+      driveFiles: STATE.driveFiles,
+      fileStatus: STATE.fileStatus,
+      theme: STATE.theme,
+      mergeAliases: STATE.mergeAliases,
+      periodMode: STATE.periodMode,
+      year: STATE.year,
+      month: STATE.month,
+      fromDate: STATE.fromDate,
+      toDate: STATE.toDate,
+      activeDept: STATE.activeDept,
+      showStock: STATE.showStock,
+      includeNonSona: STATE.includeNonSona,
+      stock: STATE.stock,
+      customParts: STATE.customParts,
+      masterOverride: STATE.masterOverride,
+      session: STATE.session
+    }));
+  } catch (e) { console.warn("Storage warning:", e); }
+}
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const p = JSON.parse(raw);
+    if (Array.isArray(p.records)) STATE.records = p.records;
+    if (cleanStr(p.apiKey)) STATE.apiKey = cleanStr(p.apiKey);
+    if (Array.isArray(p.driveFiles) && p.driveFiles.length) STATE.driveFiles = p.driveFiles;
+    if (p.fileStatus && typeof p.fileStatus === "object") STATE.fileStatus = p.fileStatus;
+    if (p.theme) STATE.theme = p.theme;
+    if (typeof p.mergeAliases === "boolean") STATE.mergeAliases = p.mergeAliases;
+    if (p.periodMode === "range" || p.periodMode === "month") STATE.periodMode = p.periodMode;
+    if (p.year) STATE.year = p.year;
+    if (p.month) STATE.month = p.month;
+    if (typeof p.fromDate === "string") STATE.fromDate = p.fromDate;
+    if (typeof p.toDate === "string") STATE.toDate = p.toDate;
+    if (DEPARTMENTS[p.activeDept]) STATE.activeDept = p.activeDept;
+    if (typeof p.showStock === "boolean") STATE.showStock = p.showStock;
+    if (p.includeNonSona && typeof p.includeNonSona === "object") {
+      for (const k of DEPT_ORDER) STATE.includeNonSona[k] = !!p.includeNonSona[k];
+    }
+    if (p.stock && typeof p.stock === "object") {
+      for (const k of DEPT_ORDER) if (p.stock[k] && typeof p.stock[k] === "object") STATE.stock[k] = p.stock[k];
+    }
+    if (p.customParts && typeof p.customParts === "object") {
+      for (const k of DEPT_ORDER) if (Array.isArray(p.customParts[k])) STATE.customParts[k] = p.customParts[k];
+    }
+    if (p.masterOverride && typeof p.masterOverride === "object") {
+      for (const k of DEPT_ORDER) if (Array.isArray(p.masterOverride[k]) && p.masterOverride[k].length) STATE.masterOverride[k] = p.masterOverride[k];
+    }
+    if (p.session) STATE.session = p.session;
+  } catch (e) { console.warn("Load warning:", e); }
+  STATE.driveFiles = (STATE.driveFiles || []).filter(x => x && extractDriveFileId(x.id || x.url));
+  if (!STATE.driveFiles.length) STATE.driveFiles = JSON.parse(JSON.stringify(DEFAULT_DRIVE_FILES));
+  pruneOrphanRecords();
+}
+
+/* ==================== THEME & NAVIGATION ==================== */
+function applyTheme(theme) {
+  STATE.theme = ["midnight", "light", "emerald"].includes(theme) ? theme : "midnight";
+  document.body.classList.remove("theme-light", "theme-emerald");
+  if (STATE.theme === "light") document.body.classList.add("theme-light");
+  if (STATE.theme === "emerald") document.body.classList.add("theme-emerald");
+  const sel = document.getElementById("themeSelect");
+  if (sel) sel.value = STATE.theme;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", STATE.theme === "light" ? "#ffffff" : (STATE.theme === "emerald" ? "#07110d" : "#080f1e"));
+  saveState();
+  if (STATE.session) renderAll();
+}
+function toggleNavDrawer() { document.body.classList.toggle("nav-open"); }
+function closeNavDrawer() { document.body.classList.remove("nav-open"); }
+function openSettingsDrawer() {
+  document.getElementById("themeSelect").value = STATE.theme;
+  document.getElementById("settingsAliasToggle").checked = STATE.mergeAliases;
+  document.getElementById("settingsModal").classList.add("open");
+}
+function closeSettingsDrawer() { document.getElementById("settingsModal").classList.remove("open"); }
+function openSyncModal() { renderSyncFilesList(); document.getElementById("syncModal").classList.add("open"); }
+function closeSyncModal() { document.getElementById("syncModal").classList.remove("open"); }
+function closeDetailModal() { document.getElementById("detailModal").classList.remove("open"); }
+function closeAddPartModal() { document.getElementById("addPartModal").classList.remove("open"); }
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { closeNavDrawer(); closeSyncModal(); closeDetailModal(); closeAddPartModal(); closeSettingsDrawer(); }
+});
+
+function switchView(view) {
+  closeNavDrawer();
+  STATE.activeView = view;
+  document.querySelectorAll(".nav-tab, .dept-pill, .mb-btn").forEach(el => {
+    el.classList.toggle("active", el.dataset.view === view);
+  });
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+
+  if (view.startsWith("dept:")) {
+    const dk = view.split(":")[1];
+    if (DEPARTMENTS[dk]) STATE.activeDept = dk;
+    document.getElementById("view-dept").classList.add("active");
+    renderDeptView();
+  } else if (view === "compare") {
+    document.getElementById("view-compare").classList.add("active");
+    renderCompareView();
+  } else if (view === "search") {
+    document.getElementById("view-search").classList.add("active");
+    populatePartSearchOptions();
+    renderPartSearchView();
+  } else if (view === "admin" && isSuperAdmin()) {
+    document.getElementById("view-admin").classList.add("active");
+    renderAdminView();
+  }
+  saveState();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ==================== EXCEL & DATE PARSER (PURE UTC, ZERO 1-DAY BUG) ==================== */
+function excelSerialToIso(serial) {
+  const utcDays = Math.floor(serial - 25569);
+  const d = new Date(utcDays * 86400000);
+  return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
+}
+function parseFlexibleDate(val) {
+  if (val == null || val === "") return "";
+  if (typeof val === "number" && val > 35000 && val < 65000) return excelSerialToIso(val);
+  const s = cleanStr(val);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  const m = s.match(/^(\d{1,2})[.\-\/](\d{1,2})[.\-\/](\d{2,4})$/);
+  if (m) {
+    const dd = String(parseInt(m[1], 10)).padStart(2, "0");
+    const mm = String(parseInt(m[2], 10)).padStart(2, "0");
+    let yy = m[3]; if (yy.length === 2) yy = "20" + yy;
+    if (parseInt(mm, 10) >= 1 && parseInt(mm, 10) <= 12 && parseInt(dd, 10) >= 1 && parseInt(dd, 10) <= 31) return `${yy}-${mm}-${dd}`;
+  }
+  return "";
+}
+function parseCommaParts(partRaw, actRaw) {
+  const actStr = cleanStr(actRaw);
+  const actTokens = actStr.split(",").map(s => Number(s.trim())).filter(n => Number.isFinite(n));
+  const partTokens = cleanStr(partRaw) ? cleanStr(partRaw).split(",").map(cleanStr).filter(Boolean) : [];
+  const parts = [];
+  let commaMismatch = false;
+  if (actTokens.length === 1 && partTokens.length > 1) {
+    commaMismatch = true;
+    parts.push({ part: partTokens.map(p => p.toUpperCase()).join(" + "), qty: actTokens[0], idx: 1, combined: true });
+  } else if (actTokens.length === partTokens.length && actTokens.length > 0) {
+    actTokens.forEach((qty, i) => parts.push({ part: partTokens[i].toUpperCase(), qty, idx: i + 1, combined: false }));
+  } else {
+    commaMismatch = actTokens.length !== partTokens.length;
+    const base = partTokens.length === 1 ? partTokens[0].toUpperCase() : "";
+    actTokens.forEach((qty, i) => {
+      const pname = i < partTokens.length ? partTokens[i].toUpperCase() : (base ? `${base} (Split #${i + 1})` : `UNSPECIFIED (Split #${i + 1})`);
+      parts.push({ part: pname, qty, idx: i + 1, combined: false });
+    });
+  }
+  return { parts, commaMismatch };
+}
+function parseNumSafe(v) {
+  if (typeof v === "number") return Number.isFinite(v) ? v : NaN;
+  const s = cleanStr(v).replace(/\s*(pcs|pc|nos|sec|s)\.?$/i, "").replace(/^\+/, "").trim();
+  if (!s) return NaN;
+  const n = Number(s);
+  return Number.isFinite(n) ? n : NaN;
+}
+
+function extractFileMonthYearHint(fileName) {
+  const s = cleanStr(fileName).replace(/[_\-.\/]+/g, " ");
+  const hint = { month: 0, year: 0 };
+  if (!s) return hint;
+  const ym = s.match(/\b(20\d{2})\b/);
+  if (ym) hint.year = parseInt(ym[1], 10);
+  const mMap = [
+    [/\b(jan(?:uary)?)\b/i, 1],
+    [/\b(feb(?:r(?:uary)?)?)\b/i, 2],
+    [/\b(mar(?:ch)?)\b/i, 3],
+    [/\b(apr(?:il)?)\b/i, 4],
+    [/\b(may)\b/i, 5],
+    [/\b(jun(?:e)?)\b/i, 6],
+    [/\b(jul(?:y)?)\b/i, 7],
+    [/\b(aug(?:ust)?)\b/i, 8],
+    [/\b(sep(?:t(?:ember)?)?)\b/i, 9],
+    [/\b(oct(?:ober)?)\b/i, 10],
+    [/\b(nov(?:ember)?)\b/i, 11],
+    [/\b(dec(?:ember)?)\b/i, 12]
+  ];
+  for (const [re, num] of mMap) {
+    if (re.test(s)) { hint.month = num; break; }
+  }
+  if (!hint.month) {
+    const mm = s.match(/\b(0?[1-9]|1[0-2])[\s\-_\/](20\d{2})\b/);
+    if (mm) { hint.month = parseInt(mm[1], 10); if (!hint.year) hint.year = parseInt(mm[2], 10); }
+  }
+  return hint;
+}
+
+function parseSheetNameToIso(rawName, fileHint) {
+  const s = cleanStr(rawName).replace(/\s*([.\-_\/])\s*/g, "$1").replace(/\.{2,}/g, ".");
+  const defYear = (fileHint && fileHint.year) ? String(fileHint.year) : String(new Date().getFullYear());
+  const monthNames = {
+    JAN:1,JANUARY:1, FEB:2,FEBR:2,FEBRUARY:2, MAR:3,MARCH:3, APR:4,APRIL:4,
+    MAY:5, JUN:6,JUNE:6, JUL:7,JULY:7, AUG:8,AUGUST:8,
+    SEP:9,SEPT:9,SEPTEMBER:9, OCT:10,OCTOBER:10, NOV:11,NOVEMBER:11, DEC:12,DECEMBER:12
+  };
+
+  // 1) YYYY-MM-DD / YYYY.MM.DD
+  let m = s.match(/^(20\d{2})[.\-_\/](\d{1,2})[.\-_\/](\d{1,2})(?:\b|\s|\(|$)/);
+  if (m) {
+    const yyyy = m[1], mm = parseInt(m[2], 10), dd = parseInt(m[3], 10);
+    if (mm >= 1 && mm <= 12 && dd >= 1 && dd <= 31) return `${yyyy}-${String(mm).padStart(2,"0")}-${String(dd).padStart(2,"0")}`;
+  }
+
+  // 2) DD.MM.YYYY / DD-MM-YY / DD_MM_YYYY (optional trailing text like "(A)", "SHIFT A")
+  m = s.match(/^(\d{1,2})[.\-_\/](\d{1,2})[.\-_\/](\d{2,4})(?:\b|\s|\(|$)/);
+  if (m) {
+    const dd = parseInt(m[1], 10), mm = parseInt(m[2], 10);
+    let yyyy = m[3]; if (yyyy.length === 2) yyyy = "20" + yyyy;
+    if (mm >= 1 && mm <= 12 && dd >= 1 && dd <= 31) return `${yyyy}-${String(mm).padStart(2,"0")}-${String(dd).padStart(2,"0")}`;
+  }
+
+  // 3) DD MMM YYYY / DD MMMM YY / DD-Feb
+  m = s.match(/^(\d{1,2})[\s.\-_\/]*([A-Za-z]{3,9})(?:[\s.\-_\/]*(\d{2,4}))?(?:\b|\s|\(|$)/);
+  if (m && monthNames[m[2].toUpperCase()]) {
+    const dd = parseInt(m[1], 10), mm = monthNames[m[2].toUpperCase()];
+    const yyyy = m[3] ? (m[3].length === 2 ? "20" + m[3] : m[3]) : defYear;
+    if (dd >= 1 && dd <= 31) return `${yyyy}-${String(mm).padStart(2,"0")}-${String(dd).padStart(2,"0")}`;
+  }
+
+  // 4) MMM DD YYYY / February 12
+  m = s.match(/^([A-Za-z]{3,9})[\s.\-_\/]*(\d{1,2})(?:[\s.\-_\/,]+(\d{2,4}))?(?:\b|\s|\(|$)/);
+  if (m && monthNames[m[1].toUpperCase()]) {
+    const mm = monthNames[m[1].toUpperCase()], dd = parseInt(m[2], 10);
+    const yyyy = m[3] ? (m[3].length === 2 ? "20" + m[3] : m[3]) : defYear;
+    if (dd >= 1 && dd <= 31) return `${yyyy}-${String(mm).padStart(2,"0")}-${String(dd).padStart(2,"0")}`;
+  }
+
+  // 5) DD.MM / DD-MM without year (uses filename year hint if present)
+  m = s.match(/^(\d{1,2})[.\-_\/](\d{1,2})$/);
+  if (m) {
+    const dd = parseInt(m[1], 10), mm = parseInt(m[2], 10);
+    if (mm >= 1 && mm <= 12 && dd >= 1 && dd <= 31) return `${defYear}-${String(mm).padStart(2,"0")}-${String(dd).padStart(2,"0")}`;
+  }
+
+  // 6) Day-only tab ("1".."31", "01".."31", "Day 5") when workbook filename tells us the month
+  if (fileHint && fileHint.month >= 1 && fileHint.month <= 12) {
+    m = s.match(/^(?:DAY[\s\-_]*)?0?([1-9]|[12]\d|3[01])$/i);
+    if (m) {
+      const dd = parseInt(m[1], 10);
+      return `${defYear}-${String(fileHint.month).padStart(2,"0")}-${String(dd).padStart(2,"0")}`;
+    }
+  }
+  return "";
+}
+
+function detectDailyColumns(rows) {
+  const def = { startRow: 1, iShift: 0, iCell: 1, iOp: 2, iPart: 3, iCt: 4, iAct: 6, lossCols: [7,8,9,10,11,12,13], iSl: 14 };
+  for (let h = 0; h < Math.min(rows.length, 6); h++) {
+    const hdr = (rows[h] || []).map(x => cleanStr(x).toLowerCase());
+    const iOp = hdr.findIndex(x => x.includes("operator") || x === "op" || x === "op name" || x === "emp name");
+    const iAct = hdr.findIndex(x => x.includes("actual") || x === "prod" || x === "production" || x.includes("act prod") || x.includes("ok qty") || x === "qty");
+    if (iOp >= 0 && iAct >= 0) {
+      const iShift = hdr.findIndex(x => x.includes("shift"));
+      const iCell = hdr.findIndex(x => x.includes("cell") || x.includes("machine") || x === "m/c" || x === "mc");
+      const iPart = hdr.findIndex(x => x.includes("part") || x.includes("item") || x.includes("product"));
+      const iCt = hdr.findIndex(x => x.includes("cycle") || x === "ct" || x.includes("c.t"));
+      const lossKeys = ["no op", "no power", "setting", "no tool", "rework", "no load", "other"];
+      const detectedLosses = lossKeys.map((k, idx) => {
+        const found = hdr.findIndex(x => x.includes(k));
+        return found >= 0 ? found : (iAct + 1 + idx);
+      });
+      const iSl = hdr.findIndex(x => x.includes("total loss") || x.includes("loss hr") || x.includes("loss(h)"));
+      return {
+        startRow: h + 1,
+        iShift: iShift >= 0 ? iShift : 0,
+        iCell: iCell >= 0 ? iCell : 1,
+        iOp,
+        iPart: iPart >= 0 ? iPart : (iOp + 1),
+        iCt: iCt >= 0 ? iCt : (iOp + 2),
+        iAct,
+        lossCols: detectedLosses,
+        iSl: iSl >= 0 ? iSl : (iAct + 8)
+      };
+    }
+  }
+  return def;
+}
+
+function parseWorkbookToRecords(wb, sourceFileId, fileNameHint, canonicalizeOp) {
+  const out = [];
+  let matchedDateSheets = 0;
+  let matchedFlatHeader = false;
+  const fileHint = extractFileMonthYearHint(fileNameHint || "");
+  const normOpFn = typeof canonicalizeOp === "function" ? canonicalizeOp : (v => cleanStr(v).toUpperCase());
+
+  for (const sname of wb.SheetNames) {
+    const isoDate = parseSheetNameToIso(sname, fileHint);
+    if (!isoDate) continue;
+    matchedDateSheets++;
+    const rows = XLSX.utils.sheet_to_json(wb.Sheets[sname], { header: 1, raw: true, defval: null });
+    if (rows.length < 2) continue;
+    const cols = detectDailyColumns(rows);
+
+    for (let r = cols.startRow; r < Math.min(rows.length, 500); r++) {
+      const row = rows[r] || [];
+      const opCheck = cleanStr(row[cols.iOp]).toUpperCase();
+      const actStr = cleanStr(row[cols.iAct]);
+      if (!opCheck || ["TOTAL","GRAND TOTAL","OPERATOR","NAME","SUB TOTAL","SUBTOTAL"].includes(opCheck)) continue;
+      const validNums = actStr.split(",").map(parseNumSafe).filter(n => Number.isFinite(n) && n > 0);
+      if (!actStr || !validNums.length) continue;
+      const shift = cleanStr(row[cols.iShift]).toUpperCase() || "A";
+      const cell = cleanStr(row[cols.iCell]);
+      const op = normOpFn(row[cols.iOp]);
+      if (!op) continue;
+      const partRaw = cleanStr(row[cols.iPart]);
+      const ctRaw = parseNumSafe(row[cols.iCt]);
+      const ct = Number.isFinite(ctRaw) && ctRaw > 0 ? ctRaw : 0;
+      const losses = cols.lossCols.map(idx => {
+        const n = parseNumSafe(row[idx]);
+        return Number.isFinite(n) ? n : 0;
+      });
+      while (losses.length < 7) losses.push(0);
+      const slRaw = parseNumSafe(row[cols.iSl]);
+      const sl = Number.isFinite(slRaw) ? slRaw : Number((losses.reduce((a, b) => a + b, 0) / 60).toFixed(4));
+      out.push({ id: `${sourceFileId}_${isoDate}_${r + 1}`, src: sourceFileId, d: isoDate, r: r + 1, s: shift, c: cell, op, p: partRaw, a: actStr, ct, l: losses, sl });
+    }
+  }
+
+  // Fallback for flat table sheets (scans all sheets, header rows 0..7)
+  if (out.length === 0 && wb.SheetNames.length > 0) {
+    for (const sname of wb.SheetNames) {
+      const rows = XLSX.utils.sheet_to_json(wb.Sheets[sname], { header: 1, raw: true, defval: null });
+      if (rows.length < 2) continue;
+      let hdrRowIdx = -1, iDate = -1, iShift = -1, iCell = -1, iOp = -1, iPart = -1, iCt = -1, iAct = -1, iLoss = -1;
+      for (let h = 0; h < Math.min(rows.length, 8); h++) {
+        const hdr = (rows[h] || []).map(x => cleanStr(x).toLowerCase());
+        const dIdx = hdr.findIndex(x => x.includes("date"));
+        const aIdx = hdr.findIndex(x => x.includes("actual") || x.includes("prod") || x.includes("ok qty") || x === "qty");
+        if (dIdx >= 0 && aIdx >= 0) {
+          hdrRowIdx = h; iDate = dIdx; iAct = aIdx;
+          iShift = hdr.findIndex(x => x.includes("shift"));
+          iCell = hdr.findIndex(x => x.includes("cell") || x.includes("machine") || x === "m/c");
+          iOp = hdr.findIndex(x => x.includes("op") || x.includes("operator") || x.includes("name"));
+          iPart = hdr.findIndex(x => x.includes("part") || x.includes("item"));
+          iCt = hdr.findIndex(x => x.includes("cycle") || x === "ct");
+          iLoss = hdr.findIndex(x => x.includes("loss"));
+          break;
+        }
+      }
+      if (hdrRowIdx < 0) continue;
+      matchedFlatHeader = true;
+      for (let r = hdrRowIdx + 1; r < rows.length; r++) {
+        const row = rows[r] || [];
+        const actStr = cleanStr(row[iAct]);
+        if (!actStr || !/[0-9]/.test(actStr)) continue;
+        const dStr = parseFlexibleDate(row[iDate]);
+        if (!dStr) continue;
+        const op = iOp >= 0 ? normOpFn(row[iOp]) : "";
+        if (!op) continue;
+        const lossRaw = iLoss >= 0 ? parseNumSafe(row[iLoss]) : 0;
+        const lossHr = Number.isFinite(lossRaw) ? lossRaw : 0;
+        const ctRaw = iCt >= 0 ? parseNumSafe(row[iCt]) : 0;
+        out.push({
+          id: `${sourceFileId}_${sname}_${dStr}_f_${r}`, src: sourceFileId, d: dStr, r: r + 1,
+          s: iShift >= 0 ? (cleanStr(row[iShift]).toUpperCase() || "A") : "A",
+          c: iCell >= 0 ? cleanStr(row[iCell]) : "1",
+          op,
+          p: iPart >= 0 ? cleanStr(row[iPart]) : "",
+          a: actStr,
+          ct: Number.isFinite(ctRaw) && ctRaw > 0 ? ctRaw : 0,
+          l: [0, 0, 0, 0, 0, 0, Math.round(lossHr * 60)],
+          sl: lossHr
+        });
+      }
+      if (out.length > 0) break;
+    }
+  }
+
+  let sampleHdr = "";
+  if (out.length === 0 && wb.SheetNames.length > 0) {
+    const firstRows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: true, defval: "" });
+    sampleHdr = firstRows.slice(0, 3).map(r => (r || []).slice(0, 8).map(cleanStr).filter(Boolean).join(" | ")).filter(Boolean).join(" // ");
+  }
+  return { records: out, matchedDateSheets, matchedFlatHeader, hasRecognizedStructure: (matchedDateSheets > 0 || matchedFlatHeader), sheetNames: wb.SheetNames.slice(0, 14), sampleHdr };
+}
+
+/* ==================== GOOGLE DRIVE API v3 MULTI-FILE SYNC ==================== */
+
+function recordContentSig(r) {
+  const lStr = Array.isArray(r.l) ? r.l.map(v => Number(v) || 0).join(",") : "0,0,0,0,0,0,0";
+  return `${cleanStr(r.d)}|${cleanStr(r.s).toUpperCase()}|${cleanStr(r.c).toUpperCase()}|${cleanStr(r.op).toUpperCase()}|${cleanStr(r.p).toUpperCase()}|${cleanStr(r.a)}|${Number(r.ct) || 0}|${lStr}|${Number(r.sl) || 0}`;
+}
+
+function hashStringFNV(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16);
+}
+
+function hashRecords(rows) {
+  const sigs = rows.map(recordContentSig).sort();
+  return hashStringFNV(sigs.join("\n"));
+}
+
+function computeFileDiff(oldRows, newRows) {
+  const oldMap = new Map();
+  const newMap = new Map();
+  for (const r of oldRows) {
+    const k = recordContentSig(r);
+    oldMap.set(k, (oldMap.get(k) || 0) + 1);
+  }
+  for (const r of newRows) {
+    const k = recordContentSig(r);
+    newMap.set(k, (newMap.get(k) || 0) + 1);
+  }
+  const removedList = [], addedList = [];
+  for (const [k, cnt] of oldMap.entries()) {
+    const diff = cnt - (newMap.get(k) || 0);
+    if (diff > 0) for (let i = 0; i < diff; i++) removedList.push(k);
+  }
+  for (const [k, cnt] of newMap.entries()) {
+    const diff = cnt - (oldMap.get(k) || 0);
+    if (diff > 0) for (let i = 0; i < diff; i++) addedList.push(k);
+  }
+  const slotOf = sig => sig.split("|").slice(0, 3).join("|");
+  const remBySlot = new Map();
+  for (const s of removedList) {
+    const sl = slotOf(s);
+    if (!remBySlot.has(sl)) remBySlot.set(sl, []);
+    remBySlot.get(sl).push(s);
+  }
+  let edited = 0, added = 0;
+  for (const s of addedList) {
+    const sl = slotOf(s);
+    const arr = remBySlot.get(sl);
+    if (arr && arr.length > 0) { arr.pop(); edited++; }
+    else added++;
+  }
+  let removed = 0;
+  for (const arr of remBySlot.values()) removed += arr.length;
+  return { added, removed, edited, changed: (added + removed + edited) > 0 };
+}
+
+function formatDiffSummary(diff) {
+  const parts = [];
+  if (diff.added > 0) parts.push(`+${diff.added} new`);
+  if (diff.edited > 0) parts.push(`~${diff.edited} edit`);
+  if (diff.removed > 0) parts.push(`-${diff.removed} deleted`);
+  return parts.length ? parts.join(", ") : "no change";
+}
+
+function pruneOrphanRecords() {
+  if (!Array.isArray(STATE.records)) { STATE.records = []; return 0; }
+  const allowed = new Set((STATE.driveFiles).map(f => extractDriveFileId(f.id || f.url)).filter(Boolean));
+  const seenIds = new Set();
+  const kept = [];
+  let removed = 0;
+  for (let i = STATE.records.length - 1; i >= 0; i--) {
+    const r = STATE.records[i];
+    if (!r || typeof r !== "object" || !r.d || r.d.length < 10) { removed++; continue; }
+    const src = cleanStr(r.src);
+    if (!src) { removed++; continue; }
+    if (!allowed.has(src)) { removed++; continue; }
+    const rid = cleanStr(r.id);
+    if (rid) {
+      if (seenIds.has(rid)) { removed++; continue; }
+      seenIds.add(rid);
+    }
+    kept.push(r);
+  }
+  kept.reverse();
+  STATE.records = kept;
+  return removed;
+}
+
+function loadScriptDynamic(src) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = src; s.async = true;
+    s.onload = () => resolve(true);
+    s.onerror = () => reject(new Error("CDN failed: " + src.split("/")[2]));
+    document.head.appendChild(s);
+  });
+}
+
+async function ensureXlsxLoaded() {
+  if (typeof XLSX !== "undefined") return true;
+  const cdns = [
+    "https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js",
+    "https://unpkg.com/xlsx@0.20.3/dist/xlsx.full.min.js"
+  ];
+  for (const url of cdns) {
+    try {
+      logSync(`Loading Excel parser: ${url.split("/")[2]}...`);
+      await loadScriptDynamic(url);
+      if (typeof XLSX !== "undefined") { logSync("✅ Excel parser ready."); return true; }
+    } catch (e) { logSync(`⚠️ ${e.message}`); }
+  }
+  throw new Error("Excel parser (SheetJS) load nahi hua — internet check karein");
+}
+
+async function fetchWithTimeout(url, ms = 30000) {
+  // Never append unknown _cb param to strict Google Drive REST API v3 endpoints; rely on cache:"no-store"
+  const isGoogleApi = url.includes("googleapis.com/");
+  const targetUrl = isGoogleApi
+    ? url
+    : `${url}${url.includes("?") ? "&" : "?"}_cb=${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+  const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), ms) : null;
+  try {
+    return await fetch(targetUrl, {
+      method: "GET",
+      cache: "no-store",
+      redirect: "follow",
+      ...(ctrl ? { signal: ctrl.signal } : {})
+    });
+  } catch (err) {
+    if (err && err.name === "AbortError") throw new Error("Timeout — slow network");
+    throw err;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+function explainHttpError(status, apiMsg) {
+  const m = apiMsg ? ` (${apiMsg})` : "";
+  if (status === 400) return `HTTP 400 Invalid API Key/Request${m}`;
+  if (status === 403) return `HTTP 403 Access Denied / Key Restricted${m}`;
+  if (status === 404) return `HTTP 404 File nahi mili ya Restricted hai ("Anyone with link = Viewer" karein)${m}`;
+  if (status === 429) return `HTTP 429 Quota limit — thodi der baad try karein${m}`;
+  return `HTTP ${status}${m}`;
+}
+
+function getFilenameFromHeaders(res) {
+  try {
+    const cd = res.headers.get("content-disposition") || "";
+    const m = cd.match(/filename\*=UTF-8''([^;]+)/i) || cd.match(/filename="?([^";]+)"?/i);
+    return m ? decodeURIComponent(m[1]).trim() : "";
+  } catch (_) { return ""; }
+}
+
+async function readBinaryAndCheckHtml(res) {
+  const buf = await res.arrayBuffer();
+  if (!buf || buf.byteLength < 64) throw new Error("Empty response received");
+  const head = new TextDecoder().decode(buf.slice(0, 320)).trim().toLowerCase();
+  if (head.startsWith("<!doctype") || head.startsWith("<html") || head.includes("accounts.google.com") || head.includes("virus scan warning")) {
+    throw new Error("HTML Login/Permission page mila — Drive file ko 'Anyone with link = Viewer' set karein");
+  }
+  return buf;
+}
+
+async function syncSingleDriveFileAttempt(fileObj) {
+  await ensureXlsxLoaded();
+  const apiKey = (cleanStr(STATE.apiKey) || DEFAULT_DRIVE_API_KEY);
+  const fileId = extractDriveFileId(fileObj.id || fileObj.url);
+  if (!fileId) throw new Error("Invalid file reference");
+
+  let realName = fileObj.label;
+  let isNativeSheet = null;
+  let modifiedTime = "";
+  const routeErrors = [];
+  const routes = [];
+
+  // Route 1: Official Drive API v3 Metadata + Media/Export
+  if (apiKey && !apiKey.includes("...")) {
+    try {
+      const metaUrl = `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?fields=id,name,mimeType,modifiedTime,size&key=${encodeURIComponent(apiKey)}`;
+      logSync(`Checking ${fileObj.label} metadata...`);
+      const metaRes = await fetchWithTimeout(metaUrl, 18000);
+      if (!metaRes.ok) {
+        let am = "";
+        try { const ej = await metaRes.json(); am = ej?.error?.message || ""; } catch (_) {}
+        routeErrors.push("API-Meta: " + explainHttpError(metaRes.status, am));
+      } else {
+        const meta = await metaRes.json();
+        realName = meta.name || realName;
+        modifiedTime = meta.modifiedTime || "";
+        isNativeSheet = meta.mimeType === "application/vnd.google-apps.spreadsheet";
+        routes.push({
+          tag: isNativeSheet ? "API-Export" : "API-Media",
+          url: isNativeSheet
+            ? `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}/export?mimeType=application%2Fvnd.openxmlformats-officedocument.spreadsheetml.sheet&key=${encodeURIComponent(apiKey)}`
+            : `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?alt=media&key=${encodeURIComponent(apiKey)}`
+        });
+      }
+    } catch (e) {
+      routeErrors.push("API-Meta: " + e.message);
+    }
+
+    if (isNativeSheet === null) {
+      routes.push({ tag: "API-Media-Direct", url: `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?alt=media&key=${encodeURIComponent(apiKey)}` });
+      routes.push({ tag: "API-Export-Direct", url: `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}/export?mimeType=application%2Fvnd.openxmlformats-officedocument.spreadsheetml.sheet&key=${encodeURIComponent(apiKey)}` });
+    }
+  }
+
+  // Official Google-only fallbacks (covers native Sheets, uploaded .xlsx & newer usercontent host)
+  routes.push({ tag: "Sheets-Export", url: `https://docs.google.com/spreadsheets/d/${encodeURIComponent(fileId)}/export?format=xlsx` });
+  routes.push({ tag: "Drive-Download", url: `https://drive.google.com/uc?export=download&confirm=t&id=${encodeURIComponent(fileId)}` });
+  routes.push({ tag: "Drive-UserContent", url: `https://drive.usercontent.google.com/download?id=${encodeURIComponent(fileId)}&export=download&confirm=t` });
+
+  for (const rt of routes) {
+    try {
+      logSync(`Trying ${rt.tag} for "${realName}"...`);
+      const res = await fetchWithTimeout(rt.url, 32000);
+      if (!res.ok) {
+        let am = "";
+        try { const ej = await res.json(); am = ej?.error?.message || ""; } catch (_) {}
+        const msg = explainHttpError(res.status, am);
+        routeErrors.push(`${rt.tag}: ${msg}`);
+        logSync(`↳ ${rt.tag} failed: ${msg}`);
+        continue;
+      }
+      const hdrName = getFilenameFromHeaders(res);
+      if (hdrName && realName === fileObj.label) realName = hdrName;
+      const buf = await readBinaryAndCheckHtml(res);
+      let wb;
+      try { wb = XLSX.read(buf, { type: "array", cellDates: false }); }
+      catch (pe) {
+        routeErrors.push(`${rt.tag}: Invalid Excel (${pe.message})`);
+        logSync(`↳ ${rt.tag} parse err: ${pe.message}`);
+        continue;
+      }
+      const parsed = parseWorkbookToRecords(wb, fileId, realName, null);
+      if (!parsed.records.length && !parsed.hasRecognizedStructure) {
+        const tabs = (parsed.sheetNames || []).join(", ");
+        const hdrInfo = parsed.sampleHdr ? ` | Sample: ${parsed.sampleHdr.slice(0, 120)}` : "";
+        throw new Error(`0 rows matched in "${realName}" — tabs: [${tabs}]${hdrInfo}`);
+      }
+
+      // Exact mirror replace: deletes removed rows, updates edited rows, clears emptied valid sheets
+      const prevFileRows = STATE.records.filter(r => r.src === fileId);
+      const diff = computeFileDiff(prevFileRows, parsed.records);
+      STATE.records = STATE.records.filter(r => r.src !== fileId).concat(parsed.records);
+
+      const monthsFound = Array.from(new Set(parsed.records.map(r => r.d.slice(0, 7)))).sort();
+      const diffText = formatDiffSummary(diff);
+      STATE.fileStatus[fileId] = {
+        ok: true,
+        label: fileObj.label,
+        name: realName,
+        rows: parsed.records.length,
+        sheets: parsed.matchedDateSheets,
+        months: monthsFound,
+        modifiedTime,
+        route: rt.tag,
+        diffText,
+        added: diff.added,
+        removed: diff.removed,
+        edited: diff.edited,
+        syncedAt: new Date().toLocaleTimeString(),
+        error: ""
+      };
+      if (!parsed.records.length) {
+        logSync(`🧹 ${realName} [${rt.tag}]: Sheet khali hai — old data removed (${diffText})`);
+      } else {
+        logSync(`✅ ${realName} [${rt.tag}]: ${parsed.records.length} rows (${diffText}) • ${monthsFound.map(fmtMonthLabel).join(", ")}`);
+      }
+      return { rows: parsed.records.length, diff };
+    } catch (err) {
+      routeErrors.push(`${rt.tag}: ${err.message}`);
+      logSync(`↳ ${rt.tag} err: ${err.message}`);
+      if (err.message.includes("0 rows matched")) break;
+    }
+  }
+  throw new Error(routeErrors.slice(0, 3).join(" | "));
+}
+
+async function syncSingleDriveFile(fileObj) {
+  try {
+    return await syncSingleDriveFileAttempt(fileObj);
+  } catch (firstErr) {
+    if (firstErr.message.includes("0 rows matched") || firstErr.message.includes("Invalid file")) throw firstErr;
+    logSync(`↻ Retrying ${fileObj.label} once after short pause...`);
+    await new Promise(r => setTimeout(r, 900));
+    return await syncSingleDriveFileAttempt(fileObj);
+  }
+}
+
+function fallbackCopy(txt) {
+  const ta = document.createElement("textarea");
+  ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); showToast("Copied!"); } catch (_) {}
+  ta.remove();
+}
+function copySyncLog() {
+  const txt = document.getElementById("syncLog")?.textContent || "";
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(txt).then(() => showToast("Sync log copied!")).catch(() => fallbackCopy(txt));
+  else fallbackCopy(txt);
+}
+function resetApiKeyToDefault() {
+  STATE.apiKey = DEFAULT_DRIVE_API_KEY;
+  saveState();
+  const inp = document.getElementById("admApiKeyInput");
+  if (inp) inp.value = DEFAULT_DRIVE_API_KEY;
+  logSync("↺ API Key reset to default.");
+  syncAllDriveFiles(true);
+}
+function restoreDefaultDriveFiles() {
+  for (const df of DEFAULT_DRIVE_FILES) {
+    if (!STATE.driveFiles.some(x => extractDriveFileId(x.id || x.url) === df.id)) STATE.driveFiles.push({ ...df });
+  }
+  STATE.driveFiles = STATE.driveFiles.filter(x => x && extractDriveFileId(x.id || x.url));
+  if (!STATE.driveFiles.length) STATE.driveFiles = JSON.parse(JSON.stringify(DEFAULT_DRIVE_FILES));
+  saveState(); renderSyncFilesList();
+  if (isSuperAdmin()) renderAdminView();
+  showToast("4 default files restored — syncing...");
+  syncAllDriveFiles(true);
+}
+async function runSyncDiagnosticTest() {
+  logSync("──────── DIAGNOSTIC TEST ────────");
+  logSync(`Origin: ${window.location.origin || "file://"} | Online: ${navigator.onLine}`);
+  logSync(`XLSX: ${typeof XLSX !== "undefined" ? "OK" : "MISSING"}`);
+  const key = cleanStr(STATE.apiKey) || DEFAULT_DRIVE_API_KEY;
+  for (let i = 0; i < STATE.driveFiles.length; i++) {
+    const f = STATE.driveFiles[i];
+    const id = extractDriveFileId(f.id || f.url);
+    try {
+      const r = await fetchWithTimeout(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(id)}?fields=name,mimeType&key=${encodeURIComponent(key)}`, 12000);
+      logSync(`  #${i+1} (${f.label}): HTTP ${r.status} -> ${(await r.text()).slice(0, 120)}`);
+    } catch (e) { logSync(`  #${i+1} (${f.label}): ${e.message}`); }
+  }
+  logSync("──────── END ────────");
+  showToast("Diagnostic done — log check karein");
+}
+
+
+async function syncAllDriveFiles(manual = false) {
+  if (SYNC_BUSY) return;
+  SYNC_BUSY = true;
+  const pill = document.getElementById("syncPill");
+  const pt = document.getElementById("syncPillText");
+  const lh = document.getElementById("loginSyncHint");
+  if (pill) { pill.className = "sync-pill warn"; pill.querySelector(".dot").className = "dot pulse"; }
+  const lpill = document.getElementById("loginSyncPill"); if (lpill) { lpill.className = "sync-pill warn"; lpill.querySelector(".dot").className = "dot pulse"; }
+  const br = document.getElementById("btnLoginRefresh"); if (br) br.disabled = true;
+  if (pt) pt.textContent = "Syncing...";
+  if (lh) lh.textContent = "Syncing Drive API files...";
+
+  let ok = 0, fail = 0;
+  let totAdd = 0, totRem = 0, totEd = 0;
+  try {
+    for (const f of STATE.driveFiles) {
+      const fid = extractDriveFileId(f.id || f.url);
+      try {
+        const res = await syncSingleDriveFile(f);
+        ok++;
+        if (res && res.diff) { totAdd += res.diff.added; totRem += res.diff.removed; totEd += res.diff.edited; }
+      } catch (err) {
+        fail++;
+        STATE.fileStatus[fid] = { ...(STATE.fileStatus[fid] || {}), ok: false, name: STATE.fileStatus[fid]?.name || f.label, error: err.message, syncedAt: new Date().toLocaleTimeString() };
+        logSync(`❌ ${f.label}: ${err.message}`);
+      }
+      renderSyncFilesList();
+    }
+    const orphanRemoved = pruneOrphanRecords();
+    if (orphanRemoved > 0) { totRem += orphanRemoved; logSync(`🧹 Purged ${orphanRemoved} stale/orphan row(s).`); }
+    LAST_SYNC_TS = Date.now();
+    saveState();
+    renderAll();
+
+    const diffSummary = formatDiffSummary({ added: totAdd, removed: totRem, edited: totEd });
+    const finalCls = fail === 0 ? "sync-pill" : (ok > 0 ? "sync-pill warn" : "sync-pill err");
+    if (pill) { pill.className = finalCls; pill.querySelector(".dot").className = "dot"; }
+    const lpill2 = document.getElementById("loginSyncPill"); if (lpill2) { lpill2.className = finalCls; lpill2.querySelector(".dot").className = "dot"; }
+    const br2 = document.getElementById("btnLoginRefresh"); if (br2) br2.disabled = false;
+    if (pt) pt.textContent = fail === 0 ? `Synced • ${ok}/${STATE.driveFiles.length}` : `${ok}/${STATE.driveFiles.length} (${fail} err)`;
+    if (lh) lh.textContent = fail === 0 ? `✅ ${ok} files ready (${STATE.records.length} rows)` : `⚠️ ${ok} synced, ${fail} failed`;
+    if (manual || (totAdd + totRem + totEd > 0)) {
+      showToast(fail === 0 ? `✅ Synced ${ok} files (${diffSummary})` : `⚠️ ${ok} synced (${diffSummary}), ${fail} failed`);
+    }
+  } finally { SYNC_BUSY = false; }
+}
+
+async function syncOneById(fid) {
+  const f = STATE.driveFiles.find(x => extractDriveFileId(x.id || x.url) === fid);
+  if (!f) return;
+  try {
+    const res = await syncSingleDriveFile(f);
+    pruneOrphanRecords();
+    saveState(); renderAll(); renderSyncFilesList();
+    showToast(`Synced ${STATE.fileStatus[fid]?.name || f.label} (${formatDiffSummary(res.diff)})`);
+  } catch (err) {
+    STATE.fileStatus[fid] = { ...(STATE.fileStatus[fid] || {}), ok: false, error: err.message, syncedAt: new Date().toLocaleTimeString() };
+    logSync(`❌ ${f.label}: ${err.message}`); renderSyncFilesList();
+    showToast("Sync error: " + err.message);
+  }
+}
+function renderSyncFilesList() {
+  const host = document.getElementById("syncFilesList");
+  if (!host) return;
+  host.innerHTML = STATE.driveFiles.map(f => {
+    const fid = extractDriveFileId(f.id || f.url);
+    const st = STATE.fileStatus[fid];
+    return `<div class="file-status-card">
+      <div><strong>${escHtml(st?.name || f.label)}</strong><div class="f-meta">${!st ? "Pending..." : st.ok ? `Route: ${escHtml(st.route || "API")} • ${escHtml(st.diffText || "synced")} • Months: ${(st.months||[]).map(fmtMonthLabel).join(", ")} • ${st.syncedAt}` : escHtml(st.error)}</div></div>
+      <div style="display:flex;align-items:center;gap:6px;">${!st ? '<span class="badge b-slate">Pending</span>' : st.ok ? `<span class="badge b-green">✅ ${st.rows}</span>` : '<span class="badge b-red">❌ Error</span>'}<button type="button" class="btn btn-xs" onclick="syncOneById('${escHtml(fid)}')">↻</button></div>
+    </div>`;
+  }).join("");
+}
+function clearCachedRecords() {
+  if (!confirm("Purana cached data clear karke fresh Drive sync karein?")) return;
+  STATE.records = []; STATE.fileStatus = {}; STATE.year = ""; STATE.month = "";
+  saveState(); renderAll(); syncAllDriveFiles(true);
+}
+
+/* ==================== GLOBAL PERIOD (STRICT MONTH OR DATE RANGE) ==================== */
+function getAvailablePeriods() {
+  const counts = new Map();
+  let minD = "", maxD = "";
+  for (const r of STATE.records) {
+    if (!r.d || r.d.length < 10) continue;
+    const ym = r.d.slice(0, 7);
+    counts.set(ym, (counts.get(ym) || 0) + 1);
+    if (!minD || r.d < minD) minD = r.d;
+    if (!maxD || r.d > maxD) maxD = r.d;
+  }
+  const allMonths = Array.from(counts.keys()).sort().reverse();
+  const years = Array.from(new Set(allMonths.map(ym => ym.slice(0, 4)))).sort().reverse();
+  return { years, allMonths, counts, minD, maxD };
+}
+function ensureValidPeriod() {
+  const P = getAvailablePeriods();
+  if (!P.allMonths.length) { STATE.year = ""; STATE.month = ""; return P; }
+  if (!STATE.month || !P.allMonths.includes(STATE.month)) STATE.month = P.allMonths[0];
+  STATE.year = STATE.month.slice(0, 4);
+  if (!P.years.includes(STATE.year)) STATE.year = P.years[0];
+  if (STATE.periodMode === "range") {
+    if (!STATE.fromDate) STATE.fromDate = STATE.month + "-01";
+    if (!STATE.toDate) STATE.toDate = P.maxD || (STATE.month + "-31");
+    if (STATE.fromDate > STATE.toDate) { const t = STATE.fromDate; STATE.fromDate = STATE.toDate; STATE.toDate = t; }
+  } else if (!STATE.fromDate && !STATE.toDate && P.maxD) {
+    STATE.fromDate = STATE.month + "-01";
+    STATE.toDate = P.maxD.startsWith(STATE.month) ? P.maxD : STATE.month + "-" + String(new Date(Number(STATE.year), Number(STATE.month.slice(5, 7)), 0).getDate()).padStart(2, "0");
+  }
+  return P;
+}
+function recordInActivePeriod(r) {
+  if (!r || !r.d) return false;
+  if (STATE.periodMode === "range" && STATE.fromDate && STATE.toDate) return r.d >= STATE.fromDate && r.d <= STATE.toDate;
+  return Boolean(STATE.month && r.d.startsWith(STATE.month));
+}
+function getPeriodLabel() {
+  if (STATE.periodMode === "range" && STATE.fromDate && STATE.toDate) return `${fmtDateIN(STATE.fromDate)} to ${fmtDateIN(STATE.toDate)}`;
+  return fmtMonthLabel(STATE.month);
+}
+function getPeriodTag() {
+  if (STATE.periodMode === "range" && STATE.fromDate && STATE.toDate) return `${STATE.fromDate}_to_${STATE.toDate}`;
+  return STATE.month || "Empty";
+}
+function setPeriodMode(mode) {
+  STATE.periodMode = mode === "range" ? "range" : "month";
+  ensureValidPeriod(); saveState(); renderAll();
+}
+function onYearChange() {
+  const y = document.getElementById("globalYear").value;
+  const P = getAvailablePeriods();
+  STATE.periodMode = "month"; STATE.year = y;
+  STATE.month = P.allMonths.find(ym => ym.startsWith(y + "-")) || "";
+  saveState(); renderAll();
+}
+function onMonthChange() {
+  STATE.periodMode = "month";
+  STATE.month = document.getElementById("globalMonth").value;
+  STATE.year = STATE.month ? STATE.month.slice(0, 4) : "";
+  saveState(); renderAll();
+}
+function onRangeDateChange() {
+  const f = document.getElementById("globalFromDate").value;
+  const t = document.getElementById("globalToDate").value;
+  if (!f || !t) return showToast("From aur To dono date select karein");
+  if (f > t) { STATE.fromDate = t; STATE.toDate = f; showToast("Dates auto-swap ho gayi"); }
+  else { STATE.fromDate = f; STATE.toDate = t; }
+  STATE.periodMode = "range"; saveState(); renderAll();
+}
+function applyDatePreset(preset) {
+  const P = getAvailablePeriods();
+  if (!P.maxD) return showToast("Pehle data sync karein");
+  STATE.periodMode = "range";
+  if (preset === "7d") { STATE.fromDate = addDaysIso(P.maxD, -6); STATE.toDate = P.maxD; }
+  else if (preset === "14d") { STATE.fromDate = addDaysIso(P.maxD, -13); STATE.toDate = P.maxD; }
+  else if (preset === "30d") { STATE.fromDate = addDaysIso(P.maxD, -29); STATE.toDate = P.maxD; }
+  else if (preset === "curr") { const ym = P.maxD.slice(0, 7); STATE.fromDate = `${ym}-01`; STATE.toDate = P.maxD; }
+  else { STATE.fromDate = P.minD; STATE.toDate = P.maxD; }
+  saveState(); renderAll();
+}
+
+/* ==================== DEPARTMENT-ISOLATED SONA ENGINE ==================== */
+function getDeptMaster(deptKey) {
+  const override = STATE.masterOverride[deptKey];
+  const base = Array.isArray(override) && override.length ? override : SONA_DEFAULT_MASTER;
+  const list = base.map((it, i) => ({
+    sn: it.sn || (i + 1),
+    code: normalizeSonaToken(it.code),
+    family: (it.family || normalizeSonaToken(it.code).slice(0, 2)).toUpperCase(),
+    aliases: Array.isArray(it.aliases) && it.aliases.length ? it.aliases.map(normalizeSonaToken) : buildSonaAliases(it.code)
+  }));
+  const seen = new Set(list.map(x => x.code));
+  for (const c of (STATE.customParts[deptKey] || [])) {
+    const code = normalizeSonaToken(c.code);
+    if (!code || seen.has(code)) continue;
+    seen.add(code);
+    list.push({
+      sn: list.length + 1,
+      code,
+      family: code.slice(0, 2).toUpperCase(),
+      aliases: Array.isArray(c.aliases) && c.aliases.length ? c.aliases.map(normalizeSonaToken) : buildSonaAliases(code),
+      custom: true
+    });
+  }
+  return list;
+}
+function buildLookup(masterList) {
+  const exact = new Map(), alpha = new Map();
+  for (const it of masterList) {
+    exact.set(it.code, it);
+    alpha.set(alphaKeySona(it.code), it);
+    for (const al of it.aliases) {
+      if (!exact.has(al)) exact.set(al, it);
+      const ak = alphaKeySona(al);
+      if (ak && !alpha.has(ak)) alpha.set(ak, it);
+    }
+  }
+  return { exact, alpha };
+}
+function matchPartCode(rawPart, lookup) {
+  const norm = normalizeSonaToken(rawPart);
+  if (!norm) return null;
+  if (lookup.exact.has(norm)) return lookup.exact.get(norm);
+  const stripped = norm.replace(/\s*\(SPLIT\s*#\d+\)\s*$/i, "").trim();
+  if (lookup.exact.has(stripped)) return lookup.exact.get(stripped);
+  const ak = alphaKeySona(stripped);
+  if (ak && lookup.alpha.has(ak)) return lookup.alpha.get(ak);
+  if (stripped.includes("/")) {
+    for (const tok of stripped.split("/")) {
+      const tk = normalizeSonaToken(tok);
+      if (lookup.exact.has(tk)) return lookup.exact.get(tk);
+      const tak = alphaKeySona(tk);
+      if (tak && lookup.alpha.has(tak)) return lookup.alpha.get(tak);
+    }
+  }
+  return null;
+}
+function getWeekBucket(isoDate, isMultiMonth) {
+  const [y, m, d] = isoDate.split("-").map(Number);
+  if (!isMultiMonth) {
+    const dim = new Date(y, m, 0).getDate();
+    const w = d <= 7 ? 1 : d <= 14 ? 2 : d <= 21 ? 3 : d <= 28 ? 4 : 5;
+    const s = (w - 1) * 7 + 1, e = w === 5 ? dim : Math.min(dim, w * 7);
+    const ms = MONTH_NAMES[m - 1];
+    return { key: `${y}-${String(m).padStart(2,"0")}-W${w}`, label: `W${w} (${String(s).padStart(2,"0")}–${String(e).padStart(2,"0")} ${ms})` };
+  }
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  const day = dt.getUTCDay() || 7;
+  const mon = new Date(dt); mon.setUTCDate(dt.getUTCDate() - day + 1);
+  const sun = new Date(mon); sun.setUTCDate(mon.getUTCDate() + 6);
+  const fmt = x => `${String(x.getUTCDate()).padStart(2,"0")} ${MONTH_NAMES[x.getUTCMonth()]}`;
+  return { key: `${mon.getUTCFullYear()}-${String(mon.getUTCMonth()+1).padStart(2,"0")}-${String(mon.getUTCDate()).padStart(2,"0")}`, label: `${fmt(mon)}–${fmt(sun)}` };
+}
+function getStockEntry(deptKey, code) {
+  const s = STATE.stock[deptKey]?.[code];
+  return { opening: Number(s?.opening) || 0, dispatch: Number(s?.dispatch) || 0 };
+}
+function updateStock(deptKey, code, field, val) {
+  if (!STATE.stock[deptKey]) STATE.stock[deptKey] = {};
+  const cur = getStockEntry(deptKey, code);
+  cur[field] = Number(val) || 0;
+  STATE.stock[deptKey][code] = cur;
+  saveState();
+  renderDeptView();
+}
+
+function getDeptAnalytics(deptKey) {
+  const master = getDeptMaster(deptKey);
+  const lookup = buildLookup(master);
+  const itemsMap = new Map();
+  for (const m of master) {
+    itemsMap.set(m.code, { ...m, totalQty: 0, entries: 0, dates: new Set(), machines: new Set(), ops: new Set(), byDay: new Map(), byWeek: new Map(), byMonth: new Map(), logs: [] });
+  }
+
+  // Strictly filter ONLY records belonging to THIS EXACT department!
+  const periodRows = STATE.records.filter(r => recordInActivePeriod(r) && classifyCellStrict(r.c).dept === deptKey);
+  const activeDatesSet = new Set(periodRows.map(r => r.d));
+  const monthsInPeriod = Array.from(new Set(periodRows.map(r => r.d.slice(0, 7)))).sort();
+  const isMultiMonth = STATE.periodMode === "range" && monthsInPeriod.length > 1;
+  const weekMetaMap = new Map();
+  const dailyTotal = new Map();
+  const machineMap = new Map();
+  const unmatchedMap = new Map();
+  const allShiftLogs = [];
+  let totalSonaQty = 0, totalUnmatchedQty = 0;
+
+  // Pre-seed Cell 1..21 for CNC so every cell tile shows cleanly even when idle
+  if (deptKey === "CNC") {
+    for (let n = 1; n <= 21; n++) {
+      machineMap.set(String(n), { key: String(n), label: `Cell ${n}`, cellNum: n, sonaQty: 0, nonSonaQty: 0, dates: new Set(), parts: new Map(), ops: new Set(), logs: [] });
+    }
+  }
+
+  for (const r of periodRows) {
+    const cls = classifyCellStrict(r.c);
+    const opRaw = cleanStr(r.op).toUpperCase();
+    const op = (STATE.mergeAliases && OP_ALIASES[opRaw]) ? OP_ALIASES[opRaw] : opRaw;
+    const wb = getWeekBucket(r.d, isMultiMonth);
+    if (!weekMetaMap.has(wb.key)) weekMetaMap.set(wb.key, wb);
+    const { parts, commaMismatch } = parseCommaParts(r.p, r.a);
+
+    if (!machineMap.has(cls.normCell)) {
+      machineMap.set(cls.normCell, { key: cls.normCell, label: cls.label, cellNum: cls.cellNum, sonaQty: 0, nonSonaQty: 0, dates: new Set(), parts: new Map(), ops: new Set(), logs: [] });
+    }
+    const mm = machineMap.get(cls.normCell);
+    mm.dates.add(r.d);
+    if (op) mm.ops.add(op);
+
+    for (const pe of parts) {
+      const matched = matchPartCode(pe.part, lookup);
+      const logEntry = { d: r.d, s: r.s, cell: cls.label, normCell: cls.normCell, op, rawPart: pe.part, matchedCode: matched ? matched.code : "", isSona: Boolean(matched), qty: pe.qty, ct: r.ct, commaMismatch };
+      allShiftLogs.push(logEntry);
+      mm.logs.push(logEntry);
+
+      if (matched) {
+        const it = itemsMap.get(matched.code);
+        it.totalQty += pe.qty; it.entries++; it.dates.add(r.d); it.machines.add(cls.label);
+        if (op) it.ops.add(op);
+        it.byDay.set(r.d, (it.byDay.get(r.d) || 0) + pe.qty);
+        it.byWeek.set(wb.key, (it.byWeek.get(wb.key) || 0) + pe.qty);
+        it.logs.push(logEntry);
+        dailyTotal.set(r.d, (dailyTotal.get(r.d) || 0) + pe.qty);
+        mm.sonaQty += pe.qty;
+        mm.parts.set(matched.code, (mm.parts.get(matched.code) || 0) + pe.qty);
+        totalSonaQty += pe.qty;
+      } else {
+        mm.nonSonaQty += pe.qty;
+        totalUnmatchedQty += pe.qty;
+        if (!unmatchedMap.has(pe.part)) {
+          unmatchedMap.set(pe.part, { part: pe.part, qty: 0, entries: 0, dates: new Set(), machines: new Set(), ops: new Set(), byDay: new Map(), byWeek: new Map(), byMonth: new Map(), logs: [] });
+        }
+        const um = unmatchedMap.get(pe.part);
+        um.qty += pe.qty; um.entries++; um.dates.add(r.d); um.machines.add(cls.label);
+        if (op) um.ops.add(op);
+        um.byDay.set(r.d, (um.byDay.get(r.d) || 0) + pe.qty);
+        um.byWeek.set(wb.key, (um.byWeek.get(wb.key) || 0) + pe.qty);
+        um.logs.push(logEntry);
+      }
+    }
+  }
+
+  // Monthly matrix (strictly THIS department only!)
+  const monthlySource = (STATE.periodMode === "range" && STATE.fromDate && STATE.toDate)
+    ? STATE.records.filter(r => r.d && r.d >= STATE.fromDate && r.d <= STATE.toDate && classifyCellStrict(r.c).dept === deptKey)
+    : STATE.records.filter(r => classifyCellStrict(r.c).dept === deptKey);
+  const monthSet = new Set();
+  for (const r of monthlySource) {
+    if (!r.d || r.d.length < 7) continue;
+    const ym = r.d.slice(0, 7);
+    monthSet.add(ym);
+    const { parts } = parseCommaParts(r.p, r.a);
+    for (const pe of parts) {
+      const matched = matchPartCode(pe.part, lookup);
+      if (matched) {
+        const it = itemsMap.get(matched.code);
+        it.byMonth.set(ym, (it.byMonth.get(ym) || 0) + pe.qty);
+      } else if (unmatchedMap.has(pe.part)) {
+        const um = unmatchedMap.get(pe.part);
+        um.byMonth.set(ym, (um.byMonth.get(ym) || 0) + pe.qty);
+      }
+    }
+  }
+
+  const dayCols = Array.from(activeDatesSet).sort();
+  const weekCols = Array.from(weekMetaMap.values()).sort((a, b) => a.key.localeCompare(b.key));
+  const monthCols = Array.from(monthSet).sort();
+
+  const items = Array.from(itemsMap.values()).map(it => {
+    const stk = getStockEntry(deptKey, it.code);
+    const activeDaysCount = it.dates.size;
+    const activeWeeksCount = weekCols.filter(w => (it.byWeek.get(w.key) || 0) > 0).length;
+    const monthTotalQty = monthCols.reduce((s, ym) => s + (it.byMonth.get(ym) || 0), 0);
+    return {
+      ...it,
+      activeDaysCount, activeWeeksCount,
+      avgPerActiveDay: activeDaysCount ? it.totalQty / activeDaysCount : 0,
+      monthTotalQty,
+      opening: stk.opening, dispatch: stk.dispatch,
+      closingStock: stk.opening + it.totalQty - stk.dispatch,
+      isNonSona: false
+    };
+  });
+
+  const unmatched = Array.from(unmatchedMap.values()).map(u => {
+    const stk = getStockEntry(deptKey, u.part);
+    return {
+      ...u,
+      code: u.part,
+      family: u.part.slice(0, 2).toUpperCase(),
+      activeDaysCount: u.dates.size,
+      activeWeeksCount: weekCols.filter(w => (u.byWeek.get(w.key) || 0) > 0).length,
+      totalQty: u.qty,
+      monthTotalQty: monthCols.reduce((s, ym) => s + (u.byMonth.get(ym) || 0), 0),
+      avgPerActiveDay: u.dates.size ? u.qty / u.dates.size : 0,
+      opening: stk.opening, dispatch: stk.dispatch,
+      closingStock: stk.opening + u.qty - stk.dispatch,
+      isNonSona: true,
+      aliases: [u.part]
+    };
+  }).sort((a, b) => b.qty - a.qty);
+
+  // Family tiles (from SONA master items)
+  const famMap = new Map();
+  for (const it of items) {
+    if (!famMap.has(it.family)) famMap.set(it.family, { family: it.family, count: 0, activeCount: 0, qty: 0 });
+    const fm = famMap.get(it.family);
+    fm.count++; if (it.totalQty > 0) fm.activeCount++; fm.qty += it.totalQty;
+  }
+  const families = Array.from(famMap.values()).sort((a, b) => b.qty - a.qty || b.count - a.count);
+
+  const machines = Array.from(machineMap.values()).sort((a, b) => {
+    if (a.cellNum != null && b.cellNum != null) return a.cellNum - b.cellNum;
+    return a.label.localeCompare(b.label);
+  });
+
+  const dailyTrend = dayCols.map(d => ({ date: d, qty: dailyTotal.get(d) || 0 }));
+  let peakDay = null;
+  for (const dt of dailyTrend) if (!peakDay || dt.qty > peakDay.qty) peakDay = dt;
+
+  allShiftLogs.sort((a, b) => a.d.localeCompare(b.d) || a.s.localeCompare(b.s) || a.cell.localeCompare(b.cell));
+
+  return {
+    deptKey, meta: DEPARTMENTS[deptKey],
+    items, unmatched, families, machines,
+    dayCols, weekCols, monthCols, dailyTrend, peakDay, allShiftLogs,
+    totalSonaQty, totalUnmatchedQty,
+    activePartsCount: items.filter(x => x.totalQty > 0).length,
+    zeroPartsCount: items.filter(x => x.totalQty <= 0).length,
+    activeMachinesCount: machines.filter(m => m.sonaQty > 0 || m.nonSonaQty > 0).length
+  };
+}
+
+function getOtherQuarantine() {
+  const rows = STATE.records.filter(r => recordInActivePeriod(r) && classifyCellStrict(r.c).dept === "OTHER");
+  const cells = new Map();
+  let qty = 0;
+  for (const r of rows) {
+    const lbl = classifyCellStrict(r.c).label;
+    const { parts } = parseCommaParts(r.p, r.a);
+    const s = parts.reduce((a, p) => a + p.qty, 0);
+    qty += s;
+    cells.set(lbl, (cells.get(lbl) || 0) + s);
+  }
+  return { count: rows.length, qty, cells: Array.from(cells.entries()) };
+}
+
+/* ==================== RENDERING ==================== */
+function renderPeriodAndStrips() {
+  const P = ensureValidPeriod();
+  const isRange = STATE.periodMode === "range";
+  document.getElementById("modeMonthBtn").classList.toggle("active", !isRange);
+  document.getElementById("modeRangeBtn").classList.toggle("active", isRange);
+  document.getElementById("monthModeWrap").style.display = isRange ? "none" : "flex";
+  document.getElementById("rangeModeWrap").classList.toggle("open", isRange);
+  if (STATE.fromDate) document.getElementById("globalFromDate").value = STATE.fromDate;
+  if (STATE.toDate) document.getElementById("globalToDate").value = STATE.toDate;
+
+  const ySel = document.getElementById("globalYear");
+  const mSel = document.getElementById("globalMonth");
+  if (!P.years.length) {
+    ySel.innerHTML = `<option value="">No Year</option>`;
+    mSel.innerHTML = `<option value="">No Month</option>`;
+    document.getElementById("activePeriodBadge").textContent = "Waiting for Sync";
+  } else {
+    ySel.innerHTML = P.years.map(y => `<option value="${y}" ${y === STATE.year ? "selected" : ""}>${y}</option>`).join("");
+    const mInY = P.allMonths.filter(ym => ym.startsWith(STATE.year + "-"));
+    mSel.innerHTML = mInY.map(ym => `<option value="${ym}" ${ym === STATE.month ? "selected" : ""}>${fmtMonthLabel(ym)}</option>`).join("");
+    document.getElementById("activePeriodBadge").textContent = isRange ? `Range: ${getPeriodLabel()}` : `Month: ${fmtMonthLabel(STATE.month)}`;
+  }
+
+  // Update live SONA qty badges per department (NO mixing!)
+  for (const dk of DEPT_ORDER) {
+    const D = getDeptAnalytics(dk);
+    const txt = D.totalSonaQty > 0 ? fmtNum(D.totalSonaQty) : "0";
+    const sEl = document.getElementById("stripCnt" + dk); if (sEl) sEl.textContent = txt;
+    const nEl = document.getElementById("navCnt" + dk); if (nEl) nEl.textContent = `${D.activePartsCount}/${D.items.length}`;
+  }
+}
+
+function renderBarChart(containerId, trend, color) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  if (!trend.length) { el.innerHTML = `<div class="empty-box"><div class="ico">📉</div><strong>Is period me koi SONA production nahi mila</strong></div>`; return; }
+  const W = 680, H = 195, padL = 46, padR = 12, padT = 16, padB = 32;
+  const maxV = Math.max(...trend.map(x => x.qty), 50);
+  const pw = W - padL - padR, ph = H - padT - padB;
+  const step = pw / trend.length;
+  const bw = Math.max(5, Math.min(26, step * 0.62));
+  const gridCol = STATE.theme === "light" ? "#cbd5e1" : "#1e293b";
+  const lblCol = STATE.theme === "light" ? "#475569" : "#94a3b8";
+  const multiMonth = trend[0].date.slice(0, 7) !== trend[trend.length - 1].date.slice(0, 7);
+  const showEvery = trend.length > 26 ? 2 : 1;
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}">`;
+  for (let i = 0; i <= 4; i++) {
+    const y = padT + (ph * i) / 4;
+    const v = Math.round(maxV * (1 - i / 4));
+    svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${gridCol}" stroke-width="1"/>`;
+    svg += `<text x="${padL - 5}" y="${y + 4}" text-anchor="end" fill="${lblCol}" font-size="10">${v >= 1000 ? (v / 1000).toFixed(1) + 'k' : v}</text>`;
+  }
+  trend.forEach((d, i) => {
+    const cx = padL + i * step + step / 2;
+    const h = (d.qty / maxV) * ph;
+    svg += `<rect x="${cx - bw / 2}" y="${padT + ph - h}" width="${bw}" height="${h}" rx="3" fill="${color}"><title>${fmtDateIN(d.date)}: ${fmtNum(d.qty)} pcs</title></rect>`;
+    if (trend.length <= 18 && d.qty > 0) svg += `<text x="${cx}" y="${Math.max(11, padT + ph - h - 4)}" text-anchor="middle" fill="${lblCol}" font-size="9">${d.qty}</text>`;
+    if (i % showEvery === 0) svg += `<text x="${cx}" y="${H - 11}" text-anchor="middle" fill="${lblCol}" font-size="9.5">${multiMonth ? `${d.date.slice(8,10)}/${d.date.slice(5,7)}` : d.date.slice(8,10)}</text>`;
+  });
+  el.innerHTML = svg + `</svg>`;
+}
+
+function getFilteredDeptList(D) {
+  const q = normalizeSonaToken(document.getElementById("deptSearch")?.value || "");
+  const fam = document.getElementById("deptFamily")?.value || "";
+  const st = document.getElementById("deptStatus")?.value || "ALL";
+  const sort = document.getElementById("deptSort")?.value || "sn";
+  const includeNon = !!STATE.includeNonSona[D.deptKey];
+
+  let list = D.items.slice();
+  if (includeNon) {
+    D.unmatched.forEach((u, i) => list.push({ ...u, sn: D.items.length + i + 1 }));
+  }
+
+  list = list.filter(it => {
+    if (fam && it.family !== fam) return false;
+    if (st === "ACTIVE" && it.totalQty <= 0) return false;
+    if (st === "ZERO" && it.totalQty > 0) return false;
+    if (q) {
+      const hay = `${it.sn} ${it.code} ${it.family} ${(it.aliases || []).join(" ")}`.toUpperCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (sort === "qty") list.sort((a, b) => b.totalQty - a.totalQty || a.sn - b.sn);
+  else if (sort === "days") list.sort((a, b) => b.activeDaysCount - a.activeDaysCount || b.totalQty - a.totalQty);
+  else if (sort === "code") list.sort((a, b) => a.code.localeCompare(b.code));
+  else list.sort((a, b) => a.sn - b.sn);
+  return list;
+}
+
+function setSubView(v) { STATE.subView = v; renderDeptView(); }
+function setDeptFamily(fam) { document.getElementById("deptFamily").value = fam; renderDeptView(); }
+function toggleStockCols() { STATE.showStock = !STATE.showStock; saveState(); renderDeptView(); }
+function toggleIncludeNonSona() {
+  STATE.includeNonSona[STATE.activeDept] = !STATE.includeNonSona[STATE.activeDept];
+  saveState(); renderDeptView();
+}
+function resetDeptFilters() {
+  document.getElementById("deptSearch").value = "";
+  document.getElementById("deptFamily").value = "";
+  document.getElementById("deptStatus").value = "ALL";
+  document.getElementById("deptSort").value = "sn";
+  renderDeptView();
+}
+
+function renderDeptView() {
+  const dk = STATE.activeDept;
+  const D = getDeptAnalytics(dk);
+  const M = D.meta;
+  const page = document.getElementById("view-dept");
+  page.style.setProperty("--dept-color", M.color);
+
+  document.getElementById("deptBanner").innerHTML = `
+    <div>
+      <h2>${M.icon} ${M.name} — SONA Inventory <span class="iso-chip">ISOLATED DATA</span></h2>
+      <p>${M.rule} • Period: <strong>${getPeriodLabel()}</strong></p>
+    </div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap;">
+      <button type="button" class="btn btn-green btn-sm" onclick="exportDeptExcel('${dk}')">📊 Export ${M.shortName} Excel</button>
+      <button type="button" class="btn btn-sm" onclick="exportDeptCurrentCsv('${dk}')">⬇️ View CSV</button>
+      <button type="button" class="btn btn-sm" onclick="window.print()">🖨️ Print</button>
+    </div>`;
+
+  const avgDay = D.dayCols.length ? D.totalSonaQty / D.dayCols.length : 0;
+  document.getElementById("deptKpis").innerHTML = `
+    <div class="kpi-card" style="--kpi-color:${M.color};"><div class="kpi-label">${M.shortName} SONA Qty</div><div class="kpi-val">${fmtNum(D.totalSonaQty)}</div><div class="kpi-sub">${getPeriodLabel()}</div></div>
+    <div class="kpi-card" style="--kpi-color:#10b981;"><div class="kpi-label">Active / Zero Parts</div><div class="kpi-val">${D.activePartsCount} <span style="font-size:15px;color:var(--muted);">/ ${D.zeroPartsCount}</span></div><div class="kpi-sub">${D.items.length} master codes</div></div>
+    <div class="kpi-card" style="--kpi-color:#06b6d4;"><div class="kpi-label">Active Machines</div><div class="kpi-val">${D.activeMachinesCount}${dk === 'CNC' ? ' / 21' : ''}</div><div class="kpi-sub">${dk === 'CNC' ? 'Strictly Cells 1–21' : M.name + ' only'}</div></div>
+    <div class="kpi-card" style="--kpi-color:#a855f7;"><div class="kpi-label">Avg / Active Day</div><div class="kpi-val">${fmtNum(avgDay, 0)}</div><div class="kpi-sub">${D.peakDay ? `Peak: ${fmtDateIN(D.peakDay.date)} (${fmtNum(D.peakDay.qty)})` : 'No data'}</div></div>
+    <div class="kpi-card" style="--kpi-color:#f59e0b;"><div class="kpi-label">Non-SONA (${M.shortName})</div><div class="kpi-val">${D.unmatched.length}</div><div class="kpi-sub">${fmtNum(D.totalUnmatchedQty)} pcs unmatched</div></div>`;
+
+  document.getElementById("deptChartTitle").textContent = M.name;
+  document.getElementById("deptChartSub").textContent = `Strictly ${M.shortName} SONA parts (${getPeriodLabel()})`;
+  document.getElementById("deptFamTitle").textContent = M.shortName;
+  document.getElementById("subMachinesLbl").textContent = M.machLbl;
+  document.getElementById("subUnmatchedBadge").textContent = D.unmatched.length;
+
+  renderBarChart("chartDeptDaily", D.dailyTrend, M.color);
+
+  const famSel = document.getElementById("deptFamily");
+  const curFam = famSel.value;
+  famSel.innerHTML = `<option value="">All Families</option>` + D.families.map(f => `<option value="${f.family}">${f.family} (${f.count} • ${fmtNum(f.qty)})</option>`).join("");
+  if (D.families.some(f => f.family === curFam)) famSel.value = curFam;
+  const activeFam = famSel.value;
+
+  document.getElementById("deptFamGrid").innerHTML = D.families.map(f => `
+    <div class="sona-fam-tile ${activeFam === f.family ? 'active' : ''}" onclick="setDeptFamily('${activeFam === f.family ? '' : f.family}')">
+      <div class="ft-code">${f.family}</div>
+      <div class="ft-qty">${fmtNum(f.qty)}</div>
+      <div class="ft-sub">${f.activeCount}/${f.count} active</div>
+    </div>`).join("");
+
+  document.querySelectorAll("#deptSubtabs .sona-subtab").forEach(b => b.classList.toggle("active", b.dataset.sub === STATE.subView));
+  document.getElementById("btnDeptStock").classList.toggle("on", STATE.showStock);
+  document.getElementById("btnDeptIncludeNonSona").classList.toggle("on", !!STATE.includeNonSona[dk]);
+
+  const showMatrixFilters = ["daily", "weekly", "monthly"].includes(STATE.subView);
+  document.getElementById("deptFiltersBar").style.display = showMatrixFilters ? "grid" : "none";
+  const mcWrap = document.getElementById("deptMachineCardsWrap");
+  mcWrap.style.display = STATE.subView === "machines" ? "block" : "none";
+  const tbl = document.getElementById("deptMainTable");
+  const meta = document.getElementById("deptViewMeta");
+
+  if (STATE.subView === "machines") {
+    meta.innerHTML = `<strong>${M.machLbl} (${getPeriodLabel()}):</strong> Tap any machine tile for its SONA parts & shift log.`;
+    mcWrap.innerHTML = `<div class="cell-matrix">${D.machines.map(m => {
+      const idle = m.sonaQty === 0 && m.nonSonaQty === 0;
+      return `<div class="cell-tile ${idle ? 'idle' : ''}" onclick="openMachineModal('${dk}','${escHtml(m.key).replace(/'/g,"\\'")}')">
+        <div class="ct-head"><span>${escHtml(m.label)}</span><span style="font-size:10px;color:var(--muted);">${m.dates.size}d</span></div>
+        <div class="ct-qty">${fmtNum(m.sonaQty)}</div>
+        <div class="ct-meta">${m.parts.size} SONA • ${m.nonSonaQty > 0 ? `+${fmtNum(m.nonSonaQty)} other` : (idle ? 'Idle' : '0 other')}</div>
+      </div>`;
+    }).join("")}</div>`;
+
+    let html = `<thead><tr><th>Machine / Cell</th><th class="num">Days</th><th class="num">SONA Qty</th><th class="num">Other Qty</th><th class="num">Unique SONA</th><th>Top SONA Part</th><th>Open</th></tr></thead><tbody>`;
+    D.machines.forEach(m => {
+      const top = Array.from(m.parts.entries()).sort((a, b) => b[1] - a[1])[0];
+      html += `<tr><td><strong>${escHtml(m.label)}</strong></td><td class="num">${m.dates.size}d</td><td class="num"><strong>${fmtNum(m.sonaQty)}</strong></td><td class="num" style="color:var(--muted);">${fmtNum(m.nonSonaQty)}</td><td class="num">${m.parts.size}</td><td>${top ? `<span class="part-pill">${escHtml(top[0])} (${fmtNum(top[1])})</span>` : '—'}</td><td><button type="button" class="btn btn-xs btn-primary" onclick="openMachineModal('${dk}','${escHtml(m.key).replace(/'/g,"\\'")}')">View</button></td></tr>`;
+    });
+    tbl.innerHTML = html + `</tbody>`;
+    return;
+  }
+
+  if (STATE.subView === "logs") {
+    const sonaLogs = D.allShiftLogs;
+    meta.innerHTML = `<strong>${M.shortName} Shift Logs (${getPeriodLabel()}):</strong> ${sonaLogs.length} split-part entries (comma-separated counted individually).`;
+    let html = `<thead><tr><th>Date</th><th>Sh</th><th>Machine</th><th>Operator</th><th>Raw Part</th><th>Matched SONA</th><th class="num">Qty</th><th class="num">CT</th><th>Type</th></tr></thead><tbody>`;
+    html += !sonaLogs.length
+      ? `<tr><td colspan="9" class="center" style="padding:18px;color:var(--muted);">No entries for ${M.name} in ${getPeriodLabel()}.</td></tr>`
+      : sonaLogs.map(l => `<tr>
+          <td style="white-space:nowrap;">${fmtDateIN(l.d)}</td><td class="center">${escHtml(l.s)}</td>
+          <td><strong>${escHtml(l.cell)}</strong></td><td>${escHtml(l.op || 'MISSING')}</td>
+          <td><code>${escHtml(l.rawPart)}</code></td>
+          <td>${l.isSona ? `<span class="part-pill">${escHtml(l.matchedCode)}</span>` : '—'}</td>
+          <td class="num"><strong>${fmtNum(l.qty)}</strong></td><td class="num">${l.ct || '-'}</td>
+          <td>${l.isSona ? '<span class="badge b-green">SONA</span>' : '<span class="badge b-amber">Non-SONA</span>'}${l.commaMismatch ? ' <span class="badge b-red">Split?</span>' : ''}</td>
+        </tr>`).join("");
+    tbl.innerHTML = html + `</tbody>`;
+    return;
+  }
+
+  if (STATE.subView === "unmatched") {
+    meta.innerHTML = `<strong>Non-SONA / Unmatched in ${M.name} (${getPeriodLabel()}):</strong> Ye codes ${M.shortName} ki master list me nahi mile. Zaroorat ho to <strong>+ Add</strong> se sirf ${M.shortName} ki list me add karein.`;
+    let html = `<thead><tr><th>#</th><th>Part Code</th><th class="num">Entries</th><th class="num">Days</th><th>Machines</th><th class="num">Total Qty</th><th>Action</th></tr></thead><tbody>`;
+    html += !D.unmatched.length
+      ? `<tr><td colspan="7" class="center" style="padding:18px;color:var(--green-text);font-weight:700;">✅ Sabhi ${M.shortName} parts master list se match ho gaye!</td></tr>`
+      : D.unmatched.map((u, i) => `<tr><td>${i + 1}</td><td><span class="part-pill">${escHtml(u.part)}</span></td><td class="num">${u.entries}</td><td class="num">${u.activeDaysCount}d</td><td>${escHtml(Array.from(u.machines).join(", "))}</td><td class="num"><strong>${fmtNum(u.qty)}</strong></td><td><button type="button" class="btn btn-xs btn-primary" onclick="quickAddDeptPart('${dk}','${escHtml(u.part).replace(/'/g,"\\'")}')">+ Add to ${M.shortName}</button></td></tr>`).join("");
+    tbl.innerHTML = html + `</tbody><tfoot><tr><td colspan="5">TOTAL NON-SONA (${D.unmatched.length} Parts)</td><td class="num">${fmtNum(D.totalUnmatchedQty)}</td><td></td></tr></tfoot>`;
+    return;
+  }
+
+  // Daily / Weekly / Monthly Matrices
+  const list = getFilteredDeptList(D);
+  const showStk = STATE.showStock;
+  const stkHead = showStk ? `<th class="num">Open</th><th class="num">Disp</th><th class="num">Close</th>` : "";
+  const stkCells = (it) => showStk
+    ? `<td class="num"><input type="number" class="stock-inline-inp" value="${it.opening}" onchange="updateStock('${dk}','${escHtml(it.code).replace(/'/g,"\\'")}','opening',this.value)"></td>
+       <td class="num"><input type="number" class="stock-inline-inp" value="${it.dispatch}" onchange="updateStock('${dk}','${escHtml(it.code).replace(/'/g,"\\'")}','dispatch',this.value)"></td>
+       <td class="num"><strong style="color:${it.closingStock >= 0 ? 'var(--green-text)' : 'var(--red-text)'};">${fmtNum(it.closingStock)}</strong></td>` : "";
+  const stkFoot = showStk
+    ? `<td class="num">${fmtNum(list.reduce((s,x)=>s+x.opening,0))}</td><td class="num">${fmtNum(list.reduce((s,x)=>s+x.dispatch,0))}</td><td class="num">${fmtNum(list.reduce((s,x)=>s+x.closingStock,0))}</td>` : "";
+
+  if (STATE.subView === "daily") {
+    const mm = D.dayCols.length > 0 && D.dayCols[0].slice(0, 7) !== D.dayCols[D.dayCols.length - 1].slice(0, 7);
+    meta.innerHTML = `<strong>${M.shortName} Per-Day Inventory (${getPeriodLabel()}):</strong> ${list.length} parts × ${D.dayCols.length} active day(s) • Tap any part name for shift breakdown.`;
+    let head = `<thead><tr><th class="sticky-col-1 center">SN</th><th class="sticky-col-2">Part Code</th><th>Fam</th>`;
+    D.dayCols.forEach(d => { head += `<th class="num" title="${fmtDateIN(d)}">${mm ? `${d.slice(8,10)}/${d.slice(5,7)}` : d.slice(8,10)}</th>`; });
+    head += `<th class="num">Total</th><th class="num">Days</th><th class="num">Avg/d</th>${stkHead}<th>Status</th></tr></thead><tbody>`;
+    const body = list.map(it => {
+      let r = `<tr><td class="sticky-col-1 center">${it.sn}</td><td class="sticky-col-2"><span class="sona-part-link" onclick="openPartModal('${dk}','${escHtml(it.code).replace(/'/g,"\\'")}')">${escHtml(it.code)}</span>${it.isNonSona ? ' <span class="badge b-amber" style="font-size:9px;padding:1px 4px;">Non</span>' : (it.code.includes('/') ? ' <span class="badge b-cyan" style="font-size:9px;padding:1px 4px;">Alias</span>' : '')}</td><td><span class="sona-fam-tag">${it.family}</span></td>`;
+      D.dayCols.forEach(d => { const q = it.byDay.get(d) || 0; r += `<td class="num ${q > 0 ? 'sona-nonzero' : 'sona-zero'}">${q > 0 ? fmtNum(q) : '—'}</td>`; });
+      r += `<td class="num"><strong>${fmtNum(it.totalQty)}</strong></td><td class="num">${it.activeDaysCount}d</td><td class="num">${fmtNum(it.avgPerActiveDay, 0)}</td>${stkCells(it)}<td>${it.totalQty > 0 ? '<span class="badge b-green">Active</span>' : '<span class="badge b-slate">Zero</span>'}</td></tr>`;
+      return r;
+    }).join("");
+    let grand = 0;
+    let foot = `</tbody><tfoot><tr><td class="sticky-col-1"></td><td class="sticky-col-2">TOTAL (${list.length})</td><td></td>`;
+    D.dayCols.forEach(d => { const ds = list.reduce((s, it) => s + (it.byDay.get(d) || 0), 0); grand += ds; foot += `<td class="num">${fmtNum(ds)}</td>`; });
+    foot += `<td class="num">${fmtNum(grand)}</td><td></td><td class="num">${D.dayCols.length ? fmtNum(grand / D.dayCols.length, 0) : 0}</td>${stkFoot}<td></td></tr></tfoot>`;
+    tbl.innerHTML = head + body + foot;
+    return;
+  }
+
+  if (STATE.subView === "weekly") {
+    meta.innerHTML = `<strong>${M.shortName} Weekly Inventory (${getPeriodLabel()}):</strong> ${list.length} parts × ${D.weekCols.length} week(s).`;
+    let head = `<thead><tr><th class="sticky-col-1 center">SN</th><th class="sticky-col-2">Part Code</th><th>Fam</th>`;
+    D.weekCols.forEach(w => { head += `<th class="num">${escHtml(w.label)}</th>`; });
+    head += `<th class="num">Total</th><th class="num">Wks</th><th class="num">Avg/Wk</th>${stkHead}<th>Status</th></tr></thead><tbody>`;
+    const body = list.map(it => {
+      let r = `<tr><td class="sticky-col-1 center">${it.sn}</td><td class="sticky-col-2"><span class="sona-part-link" onclick="openPartModal('${dk}','${escHtml(it.code).replace(/'/g,"\\'")}')">${escHtml(it.code)}</span></td><td><span class="sona-fam-tag">${it.family}</span></td>`;
+      D.weekCols.forEach(w => { const q = it.byWeek.get(w.key) || 0; r += `<td class="num ${q > 0 ? 'sona-nonzero' : 'sona-zero'}">${q > 0 ? fmtNum(q) : '—'}</td>`; });
+      r += `<td class="num"><strong>${fmtNum(it.totalQty)}</strong></td><td class="num">${it.activeWeeksCount}</td><td class="num">${fmtNum(D.weekCols.length ? it.totalQty / D.weekCols.length : 0, 0)}</td>${stkCells(it)}<td>${it.totalQty > 0 ? '<span class="badge b-green">Active</span>' : '<span class="badge b-slate">Zero</span>'}</td></tr>`;
+      return r;
+    }).join("");
+    let grand = 0;
+    let foot = `</tbody><tfoot><tr><td class="sticky-col-1"></td><td class="sticky-col-2">TOTAL (${list.length})</td><td></td>`;
+    D.weekCols.forEach(w => { const ws = list.reduce((s, it) => s + (it.byWeek.get(w.key) || 0), 0); grand += ws; foot += `<td class="num">${fmtNum(ws)}</td>`; });
+    foot += `<td class="num">${fmtNum(grand)}</td><td></td><td class="num">${D.weekCols.length ? fmtNum(grand / D.weekCols.length, 0) : 0}</td>${stkFoot}<td></td></tr></tfoot>`;
+    tbl.innerHTML = head + body + foot;
+    return;
+  }
+
+  // Monthly Matrix
+  meta.innerHTML = `<strong>${M.shortName} Monthly Inventory (${STATE.periodMode === 'range' ? getPeriodLabel() : 'All Synced Months'}):</strong> ${list.length} parts × ${D.monthCols.length} month(s).`;
+  let head = `<thead><tr><th class="sticky-col-1 center">SN</th><th class="sticky-col-2">Part Code</th><th>Fam</th>`;
+  D.monthCols.forEach(ym => { head += `<th class="num">${fmtMonthLabel(ym)}</th>`; });
+  head += `<th class="num">Total</th><th class="num">Avg/Mo</th><th class="num">Share %</th>${stkHead}<th>Status</th></tr></thead><tbody>`;
+  const grandM = list.reduce((s, it) => s + it.monthTotalQty, 0);
+  const body = list.map(it => {
+    let r = `<tr><td class="sticky-col-1 center">${it.sn}</td><td class="sticky-col-2"><span class="sona-part-link" onclick="openPartModal('${dk}','${escHtml(it.code).replace(/'/g,"\\'")}')">${escHtml(it.code)}</span></td><td><span class="sona-fam-tag">${it.family}</span></td>`;
+    D.monthCols.forEach(ym => { const q = it.byMonth.get(ym) || 0; r += `<td class="num ${q > 0 ? 'sona-nonzero' : 'sona-zero'}">${q > 0 ? fmtNum(q) : '—'}</td>`; });
+    r += `<td class="num"><strong>${fmtNum(it.monthTotalQty)}</strong></td><td class="num">${fmtNum(D.monthCols.length ? it.monthTotalQty / D.monthCols.length : 0, 0)}</td><td class="num">${grandM ? ((it.monthTotalQty / grandM) * 100).toFixed(1) : '0.0'}%</td>${stkCells(it)}<td>${it.monthTotalQty > 0 ? '<span class="badge b-green">Active</span>' : '<span class="badge b-slate">Zero</span>'}</td></tr>`;
+    return r;
+  }).join("");
+  let foot = `</tbody><tfoot><tr><td class="sticky-col-1"></td><td class="sticky-col-2">TOTAL (${list.length})</td><td></td>`;
+  D.monthCols.forEach(ym => { foot += `<td class="num">${fmtNum(list.reduce((s, it) => s + (it.byMonth.get(ym) || 0), 0))}</td>`; });
+  foot += `<td class="num">${fmtNum(grandM)}</td><td class="num">${D.monthCols.length ? fmtNum(grandM / D.monthCols.length, 0) : 0}</td><td class="num">100%</td>${stkFoot}<td></td></tr></tfoot>`;
+  tbl.innerHTML = head + body + foot;
+}
+
+/* ==================== COMPARE VIEW (STRICT SEPARATE COLUMNS) ==================== */
+function renderCompareView() {
+  const map = {};
+  for (const dk of DEPT_ORDER) map[dk] = getDeptAnalytics(dk);
+
+  const other = getOtherQuarantine();
+  const warn = document.getElementById("otherQuarantineWarn");
+  if (other.count > 0) {
+    warn.style.display = "block";
+    warn.innerHTML = `<strong>⚠️ Quarantined / Ignored Cells (${other.count} rows, ${fmtNum(other.qty)} pcs):</strong> Ye cells 1–21, Broach, Drill, Hobbing ya VMC me match nahi hui (isliye kahin mix nahi ki gayi): ${other.cells.map(([c,q]) => `<code>${escHtml(c)}: ${fmtNum(q)}</code>`).join(", ")}`;
+  } else warn.style.display = "none";
+
+  document.getElementById("compareDeptCards").innerHTML = DEPT_ORDER.map(dk => {
+    const D = map[dk], M = D.meta;
+    return `<div class="dc-card" style="--dc:${M.color};" onclick="switchView('dept:${dk}')">
+      <h3><span>${M.icon} ${M.name}</span><span class="badge b-slate">${D.activePartsCount}/${D.items.length}</span></h3>
+      <div class="dc-big">${fmtNum(D.totalSonaQty)}</div>
+      <div class="dc-meta">Active Machines: <strong>${D.activeMachinesCount}${dk === 'CNC' ? '/21' : ''}</strong><br>Active Days: <strong>${D.dayCols.length}d</strong> • Non-SONA: <strong>${D.unmatched.length}</strong> (${fmtNum(D.totalUnmatchedQty)})</div>
+    </div>`;
+  }).join("");
+
+  const q = normalizeSonaToken(document.getElementById("compareSearch")?.value || "");
+  const codeSet = new Map();
+  for (const item of SONA_DEFAULT_MASTER) codeSet.set(item.code, item.sn);
+  for (const dk of DEPT_ORDER) {
+    for (const it of map[dk].items) if (!codeSet.has(it.code)) codeSet.set(it.code, 999);
+  }
+  const codes = Array.from(codeSet.entries()).filter(([c]) => !q || c.includes(q)).sort((a, b) => a[1] - b[1] || a[0].localeCompare(b[0]));
+
+  const lookupMap = {};
+  for (const dk of DEPT_ORDER) {
+    lookupMap[dk] = new Map(map[dk].items.map(it => [it.code, it.totalQty]));
+  }
+
+  let html = `<thead><tr><th class="sticky-col-1 center">SN</th><th class="sticky-col-2">SONA Part</th>`;
+  DEPT_ORDER.forEach(dk => { html += `<th class="num" style="border-bottom:3px solid ${DEPARTMENTS[dk].color};">${DEPARTMENTS[dk].shortName}</th>`; });
+  html += `</tr></thead><tbody>`;
+  codes.forEach(([code, sn], idx) => {
+    html += `<tr><td class="sticky-col-1 center">${sn < 999 ? sn : idx + 1}</td><td class="sticky-col-2"><strong>${escHtml(code)}</strong></td>`;
+    DEPT_ORDER.forEach(dk => {
+      const val = lookupMap[dk].get(code) || 0;
+      html += `<td class="num ${val > 0 ? 'sona-nonzero' : 'sona-zero'}">${val > 0 ? fmtNum(val) : '—'}</td>`;
+    });
+    html += `</tr>`;
+  });
+  html += `</tbody><tfoot><tr><td class="sticky-col-1"></td><td class="sticky-col-2">DEPT TOTALS (Separate)</td>`;
+  DEPT_ORDER.forEach(dk => {
+    const sum = codes.reduce((s, [c]) => s + (lookupMap[dk].get(c) || 0), 0);
+    html += `<td class="num">${fmtNum(sum)}</td>`;
+  });
+  html += `</tr></tfoot>`;
+  document.getElementById("compareTable").innerHTML = html;
+}
+
+/* ==================== SINGLE PART SEARCH ==================== */
+function onPartSearchDeptChange() { populatePartSearchOptions(); renderPartSearchView(); }
+function populatePartSearchOptions() {
+  const dk = document.getElementById("psDept").value;
+  const q = normalizeSonaToken(document.getElementById("psQuery")?.value || "");
+  const D = getDeptAnalytics(dk);
+  const all = [...D.items, ...D.unmatched];
+  const filt = all.filter(it => !q || it.code.includes(q) || (it.aliases || []).some(a => a.includes(q)));
+  const sel = document.getElementById("psPart");
+  const prev = sel.value;
+  sel.innerHTML = filt.map(it => `<option value="${escHtml(it.code)}">${escHtml(it.code)} (${fmtNum(it.totalQty)} pcs${it.isNonSona ? ' • Non-SONA' : ''})</option>`).join("");
+  if (filt.some(x => x.code === prev)) sel.value = prev;
+  else if (filt.length) {
+    const firstActive = filt.find(x => x.totalQty > 0);
+    if (firstActive) sel.value = firstActive.code;
+  }
+}
+function renderPartSearchView() {
+  const dk = document.getElementById("psDept").value;
+  const code = document.getElementById("psPart").value;
+  const host = document.getElementById("partSearchResult");
+  if (!code) { host.innerHTML = `<div class="empty-box"><div class="ico">🔎</div><strong>Koi part select karein</strong></div>`; return; }
+  const D = getDeptAnalytics(dk), M = D.meta;
+  const it = D.items.find(x => x.code === code) || D.unmatched.find(x => x.code === code);
+  if (!it) { host.innerHTML = `<div class="empty-box"><div class="ico">❓</div><strong>Part data nahi mila</strong></div>`; return; }
+
+  const trend = D.dayCols.map(d => ({ date: d, qty: it.byDay.get(d) || 0 })).filter(x => x.qty > 0);
+  const wkRows = D.weekCols.map(w => `<tr><td>${escHtml(w.label)}</td><td class="num"><strong>${fmtNum(it.byWeek.get(w.key) || 0)}</strong></td></tr>`).join("");
+  const moRows = D.monthCols.map(ym => `<tr><td>${fmtMonthLabel(ym)}</td><td class="num"><strong>${fmtNum(it.byMonth.get(ym) || 0)}</strong></td></tr>`).join("");
+  const logRows = it.logs.slice().sort((a, b) => a.d.localeCompare(b.d)).map(l => `<tr><td>${fmtDateIN(l.d)}</td><td class="center">${escHtml(l.s)}</td><td><strong>${escHtml(l.cell)}</strong></td><td>${escHtml(l.op || 'MISSING')}</td><td><code>${escHtml(l.rawPart)}</code></td><td class="num"><strong>${fmtNum(l.qty)}</strong></td></tr>`).join("");
+
+  host.innerHTML = `
+    <div class="kpi-grid">
+      <div class="kpi-card" style="--kpi-color:${M.color};"><div class="kpi-label">Department</div><div class="kpi-val" style="font-size:17px;">${M.icon} ${M.shortName}</div><div class="kpi-sub">${escHtml(code)}</div></div>
+      <div class="kpi-card" style="--kpi-color:#10b981;"><div class="kpi-label">Total Produced</div><div class="kpi-val">${fmtNum(it.totalQty)}</div><div class="kpi-sub">${getPeriodLabel()}</div></div>
+      <div class="kpi-card" style="--kpi-color:#06b6d4;"><div class="kpi-label">Active Days</div><div class="kpi-val">${it.activeDaysCount}d</div><div class="kpi-sub">Avg: ${fmtNum(it.avgPerActiveDay, 0)}/day</div></div>
+      <div class="kpi-card" style="--kpi-color:#a855f7;"><div class="kpi-label">Machines / Ops</div><div class="kpi-val">${it.machines.size} / ${it.ops.size}</div><div class="kpi-sub">${it.entries} shift entries</div></div>
+      <div class="kpi-card" style="--kpi-color:#f59e0b;"><div class="kpi-label">Closing Stock</div><div class="kpi-val">${fmtNum(it.closingStock)}</div><div class="kpi-sub">Open ${it.opening} • Disp ${it.dispatch}</div></div>
+    </div>
+    <div class="card"><div class="card-title" style="margin-bottom:8px;">📈 Daily Production — ${escHtml(code)} (${M.shortName})</div><div class="chart-box" id="chartPartSearch"></div></div>
+    <div class="grid-2">
+      <div class="card"><div class="card-title" style="margin-bottom:8px;">📆 Weekly Summary</div><div class="table-wrap"><table><thead><tr><th>Week</th><th class="num">Qty</th></tr></thead><tbody>${wkRows || '<tr><td colspan="2" class="center">No weeks</td></tr>'}</tbody></table></div></div>
+      <div class="card"><div class="card-title" style="margin-bottom:8px;">🗓️ Monthly Summary</div><div class="table-wrap"><table><thead><tr><th>Month</th><th class="num">Qty</th></tr></thead><tbody>${moRows || '<tr><td colspan="2" class="center">No months</td></tr>'}</tbody></table></div></div>
+    </div>
+    <div class="card"><div class="card-title" style="margin-bottom:8px;">📋 Shift-by-Shift Log (${it.logs.length})</div><div class="table-wrap" style="max-height:360px;"><table><thead><tr><th>Date</th><th>Sh</th><th>Machine</th><th>Operator</th><th>Sheet Code</th><th class="num">Qty</th></tr></thead><tbody>${logRows || '<tr><td colspan="6" class="center" style="padding:14px;">No entries in selected period.</td></tr>'}</tbody></table></div></div>`;
+  renderBarChart("chartPartSearch", trend, M.color);
+}
+function copyPartSearchWhatsApp() {
+  const dk = document.getElementById("psDept").value, code = document.getElementById("psPart").value;
+  if (!code) return;
+  const D = getDeptAnalytics(dk);
+  const it = D.items.find(x => x.code === code) || D.unmatched.find(x => x.code === code);
+  if (!it) return;
+  const txt = `*LOPAN SONA REPORT — ${D.meta.name.toUpperCase()}*\n🔩 Part: *${code}*\n📅 Period: *${getPeriodLabel()}*\n📦 Total Produced: *${fmtNum(it.totalQty)} pcs*\n✅ Active Days: *${it.activeDaysCount}d* (Avg ${fmtNum(it.avgPerActiveDay,0)}/day)\n⚙️ Machines: ${Array.from(it.machines).join(", ") || "-"}\n📊 Stock: Open ${it.opening} | Disp ${it.dispatch} | Close *${it.closingStock}*`;
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(txt).then(() => showToast("WhatsApp report copied!"));
+  else { const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); showToast("Copied!"); }
+}
+function exportPartSearchCsv() {
+  const dk = document.getElementById("psDept").value, code = document.getElementById("psPart").value;
+  if (!code) return;
+  const D = getDeptAnalytics(dk);
+  const it = D.items.find(x => x.code === code) || D.unmatched.find(x => x.code === code);
+  if (!it) return;
+  exportCsvRows(["Date","Shift","Machine","Operator","RawPart","Qty","CT"], it.logs.map(l => [fmtDateIN(l.d), l.s, l.cell, l.op, l.rawPart, l.qty, l.ct]), `SONA_${dk}_${code.replace(/\W+/g,"_")}_${getPeriodTag()}.csv`);
+}
+
+/* ==================== MODALS: PART DETAIL, MACHINE DETAIL, ADD PART ==================== */
+function openPartModal(dk, code) {
+  const D = getDeptAnalytics(dk);
+  const it = D.items.find(x => x.code === code) || D.unmatched.find(x => x.code === code);
+  if (!it) return;
+  document.getElementById("detailModalTitle").textContent = `${D.meta.icon} ${D.meta.shortName} • ${it.code} (${getPeriodLabel()})`;
+  const wkRows = D.weekCols.map(w => `<tr><td>${escHtml(w.label)}</td><td class="num"><strong>${fmtNum(it.byWeek.get(w.key) || 0)}</strong></td></tr>`).join("");
+  const moRows = D.monthCols.map(ym => `<tr><td>${fmtMonthLabel(ym)}</td><td class="num"><strong>${fmtNum(it.byMonth.get(ym) || 0)}</strong></td></tr>`).join("");
+  const logRows = it.logs.slice().sort((a, b) => a.d.localeCompare(b.d)).map(l => `<tr><td>${fmtDateIN(l.d)}</td><td class="center">${l.s}</td><td><strong>${escHtml(l.cell)}</strong></td><td>${escHtml(l.op || 'MISSING')}</td><td><code>${escHtml(l.rawPart)}</code></td><td class="num"><strong>${fmtNum(l.qty)}</strong></td></tr>`).join("");
+  document.getElementById("detailModalBody").innerHTML = `
+    <div style="margin-bottom:10px;font-size:12px;color:var(--muted);">Dept: <strong>${D.meta.name}</strong> (Strictly isolated) &nbsp;|&nbsp; Aliases: ${(it.aliases || [it.code]).map(a => `<code>${escHtml(a)}</code>`).join(", ")}</div>
+    <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr));">
+      <div class="kpi-card"><div class="kpi-label">Produced</div><div class="kpi-val">${fmtNum(it.totalQty)}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Days</div><div class="kpi-val">${it.activeDaysCount}d</div></div>
+      <div class="kpi-card"><div class="kpi-label">Avg/Day</div><div class="kpi-val">${fmtNum(it.avgPerActiveDay, 0)}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Closing</div><div class="kpi-val" style="color:${it.closingStock >= 0 ? 'var(--green-text)' : 'var(--red-text)'};">${fmtNum(it.closingStock)}</div></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:12px;padding:10px;border-radius:10px;background:var(--card-2);border:1px solid var(--border);">
+      <div class="field" style="width:125px;"><label>${D.meta.shortName} Open</label><input type="number" value="${it.opening}" onchange="updateStock('${dk}','${escHtml(it.code).replace(/'/g,"\\'")}','opening',this.value);openPartModal('${dk}','${escHtml(it.code).replace(/'/g,"\\'")}')"></div>
+      <div class="field" style="width:125px;"><label>${D.meta.shortName} Disp</label><input type="number" value="${it.dispatch}" onchange="updateStock('${dk}','${escHtml(it.code).replace(/'/g,"\\'")}','dispatch',this.value);openPartModal('${dk}','${escHtml(it.code).replace(/'/g,"\\'")}')"></div>
+      <div style="font-size:12px;color:var(--muted);">Closing = <strong>${it.opening} + ${it.totalQty} − ${it.dispatch} = ${it.closingStock}</strong></div>
+    </div>
+    <div class="grid-2" style="margin-bottom:12px;">
+      <div class="table-wrap"><table><thead><tr><th>Week</th><th class="num">Qty</th></tr></thead><tbody>${wkRows || '<tr><td colspan="2" class="center">No weeks</td></tr>'}</tbody></table></div>
+      <div class="table-wrap"><table><thead><tr><th>Month</th><th class="num">Qty</th></tr></thead><tbody>${moRows || '<tr><td colspan="2" class="center">No months</td></tr>'}</tbody></table></div>
+    </div>
+    <div class="table-wrap" style="max-height:280px;"><table><thead><tr><th>Date</th><th>Sh</th><th>Machine</th><th>Operator</th><th>Raw Code</th><th class="num">Qty</th></tr></thead><tbody>${logRows || '<tr><td colspan="6" class="center" style="padding:14px;">No entries</td></tr>'}</tbody></table></div>`;
+  document.getElementById("detailModal").classList.add("open");
+}
+
+function openMachineModal(dk, machKey) {
+  const D = getDeptAnalytics(dk);
+  const m = D.machines.find(x => x.key === machKey);
+  if (!m) return;
+  document.getElementById("detailModalTitle").textContent = `${D.meta.icon} ${m.label} (${D.meta.shortName}) — ${getPeriodLabel()}`;
+  const partPills = Array.from(m.parts.entries()).sort((a, b) => b[1] - a[1]).map(([p, q]) => `<span class="part-pill">${escHtml(p)}: <b>${fmtNum(q)}</b></span>`).join("");
+  const rowsHtml = m.logs.map(l => `<tr><td>${fmtDateIN(l.d)}</td><td class="center">${l.s}</td><td>${escHtml(l.op || 'MISSING')}</td><td><code>${escHtml(l.rawPart)}</code></td><td>${l.isSona ? `<span class="badge b-green">${escHtml(l.matchedCode)}</span>` : '<span class="badge b-amber">Non-SONA</span>'}</td><td class="num"><strong>${fmtNum(l.qty)}</strong></td></tr>`).join("");
+  document.getElementById("detailModalBody").innerHTML = `
+    <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr));">
+      <div class="kpi-card"><div class="kpi-label">Active Days</div><div class="kpi-val">${m.dates.size}d</div></div>
+      <div class="kpi-card"><div class="kpi-label">SONA Qty</div><div class="kpi-val">${fmtNum(m.sonaQty)}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Non-SONA Qty</div><div class="kpi-val">${fmtNum(m.nonSonaQty)}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Operators</div><div class="kpi-val">${m.ops.size}</div></div>
+    </div>
+    <div style="margin-bottom:12px;">${partPills || '<span class="card-sub">No SONA parts on this machine</span>'}</div>
+    <div class="table-wrap" style="max-height:340px;"><table><thead><tr><th>Date</th><th>Sh</th><th>Operator</th><th>Raw Part</th><th>SONA Match</th><th class="num">Qty</th></tr></thead><tbody>${rowsHtml || '<tr><td colspan="6" class="center" style="padding:14px;">Idle in selected period</td></tr>'}</tbody></table></div>`;
+  document.getElementById("detailModal").classList.add("open");
+}
+
+function openAddPartModal() {
+  document.getElementById("addPartDeptName").textContent = DEPARTMENTS[STATE.activeDept].name;
+  document.getElementById("addPartModalTitle").textContent = `➕ Add Part to ${DEPARTMENTS[STATE.activeDept].shortName}`;
+  document.getElementById("newPartCode").value = "";
+  document.getElementById("newPartAliases").value = "";
+  document.getElementById("addPartModal").classList.add("open");
+}
+function saveCustomDeptPart(e) {
+  e.preventDefault();
+  const dk = STATE.activeDept;
+  const code = normalizeSonaToken(document.getElementById("newPartCode").value);
+  if (!code) return;
+  if (getDeptMaster(dk).some(x => x.code === code)) return showToast("Code already exists in " + dk);
+  const rawAl = cleanStr(document.getElementById("newPartAliases").value);
+  const aliases = rawAl ? Array.from(new Set([code, ...rawAl.split(",").map(normalizeSonaToken).filter(Boolean)])) : buildSonaAliases(code);
+  if (!STATE.customParts[dk]) STATE.customParts[dk] = [];
+  STATE.customParts[dk].push({ code, family: code.slice(0, 2).toUpperCase(), aliases });
+  saveState(); closeAddPartModal(); renderAll();
+  showToast(`Added ${code} to ${DEPARTMENTS[dk].shortName}!`);
+}
+function quickAddDeptPart(dk, code) {
+  const norm = normalizeSonaToken(code);
+  if (getDeptMaster(dk).some(x => x.code === norm)) return showToast("Already exists");
+  if (!STATE.customParts[dk]) STATE.customParts[dk] = [];
+  STATE.customParts[dk].push({ code: norm, family: norm.slice(0, 2).toUpperCase(), aliases: buildSonaAliases(norm) });
+  saveState(); renderAll();
+  showToast(`Added ${norm} to ${DEPARTMENTS[dk].shortName}!`);
+}
+function resetDeptMaster() {
+  const dk = STATE.activeDept;
+  if (!confirm(`Reset ${DEPARTMENTS[dk].name} master list to default 48 Book1.xlsx parts? (Stock preserved)`)) return;
+  STATE.masterOverride[dk] = null; STATE.customParts[dk] = [];
+  saveState(); renderAll(); showToast(`Reset ${DEPARTMENTS[dk].shortName} to 48 defaults`);
+}
+async function handleDeptMasterImport(e) {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  const dk = STATE.activeDept;
+  try {
+    if (typeof XLSX === "undefined") throw new Error("XLSX library unavailable");
+    const wb = XLSX.read(await file.arrayBuffer(), { type: "array" });
+    const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: true, defval: "" });
+    const imp = [], seen = new Set();
+    for (const r of rows) {
+      const cand = cleanStr(r[1] || r[0]).toUpperCase();
+      if (!cand || ["SONA","PART","PART CODE","SN.","SN"].includes(cand) || /^\d+$/.test(cand)) continue;
+      const code = normalizeSonaToken(cand);
+      if (seen.has(code)) continue;
+      seen.add(code);
+      imp.push({ sn: imp.length + 1, code, family: code.slice(0, 2).toUpperCase(), aliases: buildSonaAliases(code) });
+    }
+    if (!imp.length) throw new Error("No valid part codes found");
+    STATE.masterOverride[dk] = imp;
+    saveState(); renderAll();
+    showToast(`Imported ${imp.length} parts ONLY for ${DEPARTMENTS[dk].shortName}!`);
+  } catch (err) { showToast("Import error: " + err.message); }
+  finally { e.target.value = ""; }
+}
+
+/* ==================== ADMIN DRIVE API TAB ==================== */
+function renderAdminView() {
+  if (!isSuperAdmin()) return;
+  const inp = document.getElementById("admApiKeyInput");
+  if (inp && document.activeElement !== inp) inp.value = STATE.apiKey || "";
+  document.getElementById("admDriveFilesTable").innerHTML =
+    `<thead><tr><th>#</th><th>Label / Name</th><th>File ID</th><th>Months</th><th>Status</th><th>Action</th></tr></thead><tbody>` +
+    STATE.driveFiles.map((f, i) => {
+      const fid = extractDriveFileId(f.id || f.url);
+      const st = STATE.fileStatus[fid];
+      return `<tr><td>${i+1}</td><td><strong>${escHtml(st?.name || f.label)}</strong></td><td><code style="font-size:11px;">${escHtml(fid)}</code></td><td>${st?.months?.length ? st.months.map(m => `<span class="badge b-cyan" style="margin:1px;">${fmtMonthLabel(m)}</span>`).join("") : '—'}</td><td>${!st ? '<span class="badge b-slate">Pending</span>' : st.ok ? `<span class="badge b-green">✅ ${st.rows}</span>` : `<span class="badge b-red">❌ ${escHtml(st.error)}</span>`}</td><td style="white-space:nowrap;"><button type="button" class="btn btn-xs btn-primary" onclick="syncOneById('${escHtml(fid)}')">↻</button> <button type="button" class="btn btn-xs btn-red" onclick="admRemoveFile(${i})">✕</button></td></tr>`;
+    }).join("") + `</tbody>`;
+}
+function admSaveApiKey() {
+  const k = cleanStr(document.getElementById("admApiKeyInput").value);
+  if (!k) return showToast("API Key empty");
+  STATE.apiKey = k; saveState(); syncAllDriveFiles(true);
+}
+function admAddDriveFile() {
+  const label = cleanStr(document.getElementById("admNewFileLabel").value) || `Drive File ${STATE.driveFiles.length + 1}`;
+  const rawUrl = cleanStr(document.getElementById("admNewFileUrl").value);
+  const fid = extractDriveFileId(rawUrl);
+  if (!fid) return showToast("Valid URL or File ID dalein");
+  if (STATE.driveFiles.some(x => extractDriveFileId(x.id || x.url) === fid)) return showToast("Already added");
+  STATE.driveFiles.push({ id: fid, label, url: rawUrl });
+  saveState(); document.getElementById("admNewFileLabel").value = ""; document.getElementById("admNewFileUrl").value = "";
+  renderAdminView(); syncOneById(fid);
+}
+function admRemoveFile(idx) {
+  const f = STATE.driveFiles[idx];
+  if (!f || !confirm(`Remove "${f.label}"?`)) return;
+  const fid = extractDriveFileId(f.id || f.url);
+  STATE.driveFiles.splice(idx, 1);
+  STATE.records = STATE.records.filter(r => r.src !== fid);
+  delete STATE.fileStatus[fid];
+  saveState(); renderAll(); renderAdminView();
+}
+
+/* ==================== EXPORTS (STRICT SEPARATE FILES) ==================== */
+function downloadBlob(blob, fn) {
+  const u = URL.createObjectURL(blob);
+  const a = document.createElement("a"); a.href = u; a.download = fn;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 1000);
+}
+function csvEsc(v) { const s = String(v == null ? "" : v); return /[",\n]/.test(s) ? `"${s.replace(/"/g,'""')}"` : s; }
+function exportCsvRows(hdr, rows, fn) {
+  downloadBlob(new Blob(["\uFEFF" + [hdr.map(csvEsc).join(","), ...rows.map(r => r.map(csvEsc).join(","))].join("\n")], { type: "text/csv;charset=utf-8;" }), fn);
+  showToast("Exported " + fn);
+}
+function exportActiveDeptExcel() {
+  if (STATE.activeView === "compare") return exportCompareExcel();
+  return exportDeptExcel(STATE.activeDept);
+}
+function exportDeptExcel(dk) {
+  const D = getDeptAnalytics(dk);
+  if (typeof XLSX === "undefined") return exportDeptCurrentCsv(dk);
+  const wb = XLSX.utils.book_new();
+  const sSum = D.items.map(it => ({ SN: it.sn, Part: it.code, Family: it.family, Opening: it.opening, Produced: it.totalQty, Dispatch: it.dispatch, Closing: it.closingStock, Days: it.activeDaysCount, Avg_Per_Day: Number(it.avgPerActiveDay.toFixed(1)), Machines: Array.from(it.machines).join(", ") }));
+  const sDay = D.items.map(it => { const o = { SN: it.sn, Part: it.code, Family: it.family }; D.dayCols.forEach(d => o[fmtDateIN(d)] = it.byDay.get(d) || 0); o.Total = it.totalQty; return o; });
+  const sWk = D.items.map(it => { const o = { SN: it.sn, Part: it.code, Family: it.family }; D.weekCols.forEach(w => o[w.label] = it.byWeek.get(w.key) || 0); o.Total = it.totalQty; return o; });
+  const sMo = D.items.map(it => { const o = { SN: it.sn, Part: it.code, Family: it.family }; D.monthCols.forEach(ym => o[fmtMonthLabel(ym)] = it.byMonth.get(ym) || 0); o.Total = it.monthTotalQty; return o; });
+  const sLogs = D.allShiftLogs.map(l => ({ Date: fmtDateIN(l.d), Shift: l.s, Machine: l.cell, Operator: l.op, Raw_Part: l.rawPart, SONA_Match: l.matchedCode, Qty: l.qty, CT: l.ct }));
+  const sUn = D.unmatched.map((u, i) => ({ SN: i + 1, Part: u.part, Entries: u.entries, Days: u.activeDaysCount, Qty: u.qty }));
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(sSum), "Summary");
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(sDay), "Daily");
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(sWk), "Weekly");
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(sMo), "Monthly");
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(sLogs), "Shift_Logs");
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(sUn), "Non_SONA");
+  const safeName = dk === "CNC" ? "CNC_Cells_1-21" : dk;
+  XLSX.writeFile(wb, `Lopan_SONA_${safeName}_${getPeriodTag()}.xlsx`);
+  showToast(`Exported ${safeName} Excel!`);
+}
+function exportCompareExcel() {
+  if (typeof XLSX === "undefined") return showToast("XLSX unavailable");
+  const wb = XLSX.utils.book_new();
+  for (const dk of DEPT_ORDER) {
+    const D = getDeptAnalytics(dk);
+    const rows = D.items.map(it => { const o = { SN: it.sn, Part: it.code, Family: it.family, Opening: it.opening, Total_Produced: it.totalQty, Dispatch: it.dispatch, Closing: it.closingStock, Days: it.activeDaysCount }; D.dayCols.forEach(d => o[fmtDateIN(d)] = it.byDay.get(d) || 0); return o; });
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), dk === "CNC" ? "CNC_1_21" : dk);
+  }
+  XLSX.writeFile(wb, `Lopan_SONA_5_Depts_Separate_${getPeriodTag()}.xlsx`);
+  showToast("5-Department separate workbook exported!");
+}
+function exportDeptCurrentCsv(dk) {
+  const D = getDeptAnalytics(dk);
+  const safe = dk === "CNC" ? "CNC_1-21" : dk;
+  if (STATE.subView === "logs") {
+    return exportCsvRows(["Date","Shift","Machine","Operator","RawPart","MatchedSONA","Qty","CT"], D.allShiftLogs.map(l => [fmtDateIN(l.d),l.s,l.cell,l.op,l.rawPart,l.matchedCode,l.qty,l.ct]), `SONA_${safe}_Logs_${getPeriodTag()}.csv`);
+  }
+  if (STATE.subView === "unmatched") {
+    return exportCsvRows(["SN","Part","Entries","Days","Qty"], D.unmatched.map((u,i)=>[i+1,u.part,u.entries,u.activeDaysCount,u.qty]), `SONA_${safe}_NonSONA_${getPeriodTag()}.csv`);
+  }
+  const list = getFilteredDeptList(D);
+  if (STATE.subView === "weekly") {
+    return exportCsvRows(["SN","Part","Family",...D.weekCols.map(w=>w.label),"Total","Open","Disp","Close"], list.map(it=>[it.sn,it.code,it.family,...D.weekCols.map(w=>it.byWeek.get(w.key)||0),it.totalQty,it.opening,it.dispatch,it.closingStock]), `SONA_${safe}_Weekly_${getPeriodTag()}.csv`);
+  }
+  if (STATE.subView === "monthly") {
+    return exportCsvRows(["SN","Part","Family",...D.monthCols.map(fmtMonthLabel),"Total","Open","Disp","Close"], list.map(it=>[it.sn,it.code,it.family,...D.monthCols.map(ym=>it.byMonth.get(ym)||0),it.monthTotalQty,it.opening,it.dispatch,it.closingStock]), `SONA_${safe}_Monthly_${getPeriodTag()}.csv`);
+  }
+  return exportCsvRows(["SN","Part","Family",...D.dayCols.map(fmtDateIN),"Total","Days","Open","Disp","Close"], list.map(it=>[it.sn,it.code,it.family,...D.dayCols.map(d=>it.byDay.get(d)||0),it.totalQty,it.activeDaysCount,it.opening,it.dispatch,it.closingStock]), `SONA_${safe}_Daily_${getPeriodTag()}.csv`);
+}
+
+/* ==================== LOGIN & SESSION ==================== */
+function toggleLoginPw() {
+  const i = document.getElementById("loginPassInput"), b = document.getElementById("btnToggleLoginPw");
+  const show = i.type === "password"; i.type = show ? "text" : "password"; b.textContent = show ? "🙈" : "👁️";
+}
+function handlePortalLogin(e) {
+  e.preventDefault();
+  const idVal = cleanStr(document.getElementById("loginIdInput").value);
+  const pwVal = cleanStr(document.getElementById("loginPassInput").value);
+  const err = document.getElementById("loginErr"); err.style.display = "none";
+  const matched = PORTAL_ADMINS.find(a => {
+    if (a.id !== idVal) return false;
+    if (a.timeBased) { const now = new Date(); return pwVal === String(now.getHours()).padStart(2,"0") + String(now.getMinutes()).padStart(2,"0"); }
+    return a.pass === pwVal;
+  });
+  if (matched) { STATE.session = { idNum: matched.id, name: matched.name }; saveState(); applySession(); return; }
+  err.textContent = "Galat Admin ID ya Password."; err.style.display = "block";
+}
+function handlePortalLogout() {
+  STATE.session = null; saveState();
+  document.getElementById("appRoot").style.display = "none";
+  document.getElementById("loginGate").style.display = "flex";
+  document.getElementById("loginPassInput").value = "";
+}
+function applySession() {
+  if (!STATE.session) {
+    document.getElementById("appRoot").style.display = "none";
+    document.getElementById("loginGate").style.display = "flex";
+    return;
+  }
+  document.getElementById("loginGate").style.display = "none";
+  document.getElementById("appRoot").style.display = "block";
+  const sup = isSuperAdmin();
+  document.body.classList.toggle("is-super", sup);
+  const chip = document.getElementById("headerRoleChip");
+  chip.style.display = "inline-flex";
+  chip.className = sup ? "super-admin-profile" : "admin-name-chip";
+  chip.textContent = sup ? "🛡️ SHIVAM VERMA • DATA OP" : `🛡️ Admin: ${STATE.session.name}`;
+  renderAll();
+  switchView("dept:" + (STATE.activeDept || "CNC"));
+}
+
+/* ==================== MASTER RENDER ==================== */
+function renderAll() {
+  renderPeriodAndStrips();
+  if (STATE.activeView.startsWith("dept:")) renderDeptView();
+  else if (STATE.activeView === "compare") renderCompareView();
+  else if (STATE.activeView === "search") { populatePartSearchOptions(); renderPartSearchView(); }
+  else if (STATE.activeView === "admin" && isSuperAdmin()) renderAdminView();
+}
+
+/* ==================== BOOT ==================== */
+loadState();
+applyTheme(STATE.theme);
+applySession();
+syncAllDriveFiles(false);
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && !SYNC_BUSY && Date.now() - LAST_SYNC_TS > 60000) {
+    syncAllDriveFiles(false);
+  }
+});
+</script>
+</body>
+</html>
